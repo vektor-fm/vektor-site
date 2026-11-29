@@ -583,6 +583,26 @@
       "lastmod": "2026-11-27",
       "built": true,
       "unlock": "13d86f45f7"
+    },
+    {
+      "number": "109",
+      "title_short": "Google's Gmail MCP server in Claude: the setup steps and what stops to ask",
+      "section": "The Frontier",
+      "date": "11-2026",
+      "keyword": "CONFIRM",
+      "lastmod": "2026-11-28",
+      "built": true,
+      "unlock": "e78a5be06d"
+    },
+    {
+      "number": "111",
+      "title_short": "The token lockdown checklist: revoke leaked GitHub tokens, lock down CI, scope agent access",
+      "section": "The Frontier",
+      "date": "11-2026",
+      "keyword": "TOKENS",
+      "lastmod": "2026-11-29",
+      "built": true,
+      "unlock": "262219173f"
     }
   ],
   "teardowns": [

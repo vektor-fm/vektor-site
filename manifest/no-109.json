@@ -1,0 +1,21 @@
+{
+  "number": "109",
+  "title": "vektor /// no. 109 · The CONFIRM page: Google's Gmail MCP server in Claude, and what stops to ask",
+  "description": "Google's Workspace AI Tools Addendum says AI agents must use Workspace MCP servers or the Workspace CLI rather than the REST APIs, with technical enforcement from February 1, 2027. The setup steps for adding Google's Gmail MCP server to Claude as a custom connector, and which actions stop to ask you and which just run, each read at Google's own pages on 2026-11-28.",
+  "og_title": "The CONFIRM page · vektor /// no. 109",
+  "og_description": "Google's Gmail MCP server in Claude: the setup steps, and which actions stop to ask you and which just run.",
+  "og_image": "https://vektor-fm.github.io/vektor-site/og/vektor-og.png",
+  "og_alt": "Vektor · the CONFIRM page",
+  "og_url": "https://vektor-fm.github.io/vektor-site/no-109.html",
+  "canonical": "https://vektor-fm.github.io/vektor-site/no-109.html",
+  "tw_title": "The CONFIRM page · vektor /// no. 109",
+  "tw_description": "Google's Gmail MCP server in Claude: the setup steps, and which actions stop to ask you and which just run.",
+  "tw_image": "https://vektor-fm.github.io/vektor-site/og/vektor-og.png",
+  "marker": "The CONFIRM page · setup steps, what stops to ask",
+  "sticky_text": "Follow <b>@vektor.fm</b> → a new keyword every week",
+  "backref_html": "A new keyword drops every week: <b>catch it first on the reel</b>, follow @vektor.fm. <a href=\"./index.html\">Back to the index</a>",
+  "footer_meta": "/// no. 109 / confirm / 11-2026 · a send waits for your yes",
+  "copy_event": null,
+  "subscribe_track": false,
+  "slug": "no109"
+}
