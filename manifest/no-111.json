@@ -1,0 +1,21 @@
+{
+  "number": "111",
+  "title": "vektor /// no. 111 · The TOKENS page: the token lockdown checklist for your GitHub org",
+  "description": "Der Spiegel reports that SAP employees' GitHub access tokens were stolen; SAP has confirmed a security incident, not the tokens. The checklist for your own GitHub org: find and revoke leaked tokens, lock down your CI pipelines, keep AI-agent access scoped, every step linked to GitHub's own docs, each read on 2026-11-29.",
+  "og_title": "The TOKENS page · vektor /// no. 111",
+  "og_description": "The token lockdown checklist: find and revoke leaked GitHub tokens, lock down CI, keep agent access scoped. Every step links GitHub's docs.",
+  "og_image": "https://vektor-fm.github.io/vektor-site/og/vektor-og.png",
+  "og_alt": "Vektor · the TOKENS page",
+  "og_url": "https://vektor-fm.github.io/vektor-site/no-111.html",
+  "canonical": "https://vektor-fm.github.io/vektor-site/no-111.html",
+  "tw_title": "The TOKENS page · vektor /// no. 111",
+  "tw_description": "The token lockdown checklist: find and revoke leaked GitHub tokens, lock down CI, keep agent access scoped. Every step links GitHub's docs.",
+  "tw_image": "https://vektor-fm.github.io/vektor-site/og/vektor-og.png",
+  "marker": "The TOKENS page · revoke, lock down, scope",
+  "sticky_text": "Follow <b>@vektor.fm</b> → a new keyword every week",
+  "backref_html": "A new keyword drops every week: <b>catch it first on the reel</b>, follow @vektor.fm. <a href=\"./index.html\">Back to the index</a>",
+  "footer_meta": "/// no. 111 / tokens / 11-2026 · a token is a key",
+  "copy_event": null,
+  "subscribe_track": false,
+  "slug": "no111"
+}
