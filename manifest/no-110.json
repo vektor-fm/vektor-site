@@ -1,0 +1,21 @@
+{
+  "number": "110",
+  "title": "vektor /// no. 110 · The HARNESS page: the JCode install line, the RAM table and the benchmark script",
+  "description": "JCode rebuilt the coding-agent harness in Rust as one server: by its README, each extra session costs about 3.3 MB against about 169.3 MB for Claude Code. The one-line install, the README RAM and launch tables, the benchmark script to reproduce them, and what the server does when two sessions share a repo, each read on 2026-12-01.",
+  "og_title": "The HARNESS page · vektor /// no. 110",
+  "og_description": "JCode, the coding-agent harness rebuilt in Rust: the one-line install, the README RAM table and the benchmark script to check it yourself.",
+  "og_image": "https://vektor-fm.github.io/vektor-site/og/vektor-og.png",
+  "og_alt": "Vektor · the HARNESS page",
+  "og_url": "https://vektor-fm.github.io/vektor-site/no-110.html",
+  "canonical": "https://vektor-fm.github.io/vektor-site/no-110.html",
+  "tw_title": "The HARNESS page · vektor /// no. 110",
+  "tw_description": "JCode, the coding-agent harness rebuilt in Rust: the one-line install, the README RAM table and the benchmark script to check it yourself.",
+  "tw_image": "https://vektor-fm.github.io/vektor-site/og/vektor-og.png",
+  "marker": "The HARNESS page · install, measure, run two",
+  "sticky_text": "Follow <b>@vektor.fm</b> → a new keyword every week",
+  "backref_html": "A new keyword drops every week: <b>catch it first on the reel</b>, follow @vektor.fm. <a href=\"./index.html\">Back to the index</a>",
+  "footer_meta": "/// no. 110 / harness / 12-2026 · the layer around the model",
+  "copy_event": null,
+  "subscribe_track": false,
+  "slug": "no110"
+}

@@ -1,0 +1,34 @@
+<div id="no110-page">
+<section class="hero">
+  <div class="kick eye">The HARNESS page · install, measure, run two</div>
+  <h1 class="disp">The layer around the model<span class="dot">.</span></h1>
+  <p class="sub">Your coding agent's model runs on Anthropic's or OpenAI's servers. What runs on your machine is the harness: the layer that keeps your session alive and runs the tools the model asks for. JCode, by Jeremy Huang (Y Combinator, Summer 2026), rebuilds that layer in Rust as one server, so a new session opens inside it instead of starting a whole new copy. Here is the install line, the README's own numbers and the script to check them yourself. Every quote below is from the JCode README or its benchmark script, both read on 2026-12-01.</p>
+  <div class="actions"><a class="btn primary" data-goatcounter-click="no110-jump-install" href="#install">Install it</a><a class="btn" data-goatcounter-click="no110-jump-numbers" href="#numbers">The numbers</a><a class="btn" data-goatcounter-click="no110-jump-swarm" href="#swarm">Two sessions, one repo</a></div>
+</section>
+<div class="fig"><h2 class="kick">Fig. 01 ·</h2><h2 class="disp">Install it<span class="dot">.</span></h2><p class="sub">One line, macOS and Linux, copied from the README.</p></div>
+<section class="issues" id="install">
+  <article class="issue"><h3>1 · The install line</h3><pre class="code"><code>curl -fsSL https://jcode.sh/install | bash</code></pre><p>Then run <code>jcode</code> in your project. As with any <code>curl | bash</code> line, you can open <a data-goatcounter-click="no110-install-script" href="https://jcode.sh/install" target="_blank" rel="noopener">jcode.sh/install</a> first and read what it runs.</p><p><a data-goatcounter-click="no110-readme" href="https://github.com/1jehuang/jcode" target="_blank" rel="noopener">GitHub: 1jehuang/jcode (MIT license)</a></p></article>
+  <article class="issue"><h3>2 · Sign in with the model you already pay for</h3><p>The README: "Supports a wide range of providers, including Claude OAuth and OpenAI Codex OAuth." The harness is open source under MIT; the model still runs through your own Claude or Codex login, so the model's usage is billed to that account as before.</p><p><a data-goatcounter-click="no110-providers" href="https://jcode.sh/docs#providers" target="_blank" rel="noopener">JCode docs: providers</a></p></article>
+</section>
+<div class="fig" id="numbers"><h2 class="kick">Fig. 02 ·</h2><h2 class="disp">The numbers<span class="dot">.</span></h2><p class="sub">The README's own benchmark, copied as published. These are the author's measurements, not ours; the machine is not stated.</p></div>
+<section class="issues">
+  <article class="issue"><h3>3 · RAM per additional session (headless)</h3><pre class="code"><code>Tool         First session   Each additional   vs jcode
+jcode        71.3 MB         ~3.3 MB           baseline
+OpenCode     637.1 MB        ~5.9 MB           1.8x more RAM
+pi           84.0 MB         ~79.6 MB          24.1x more RAM
+Claude Code  272.9 MB        ~169.3 MB         51.3x more RAM
+Codex CLI    398.6 MB        ~194.1 MB         58.8x more RAM</code></pre><p>The film's six-session figures are computed from this table: Claude Code 272.9 + 5 x 169.3 = 1,119.4 MB; JCode 71.3 + 5 x 3.3 = 87.8 MB.</p></article>
+  <article class="issue"><h3>4 · Why the gap is so large</h3><p>The benchmark script spells out what it measures: for JCode, "one isolated <code>jcode serve</code> daemon, N headless sessions created over the debug socket"; for Claude Code, one <code>claude -p</code> process per session. "PSS is summed over each tool's full process tree (server/children/MCP, etc)." One server hosting every session, against a new process for every session.</p></article>
+  <article class="issue"><h3>5 · Reproduce it on your machine</h3><p>The README links its benchmark under "Reproduce". It runs 1, 5, 10 and 20 concurrent headless sessions by default, each completing real model turns, so it uses your model login.</p><p><a data-goatcounter-click="no110-bench" href="https://github.com/1jehuang/jcode/blob/master/scripts/bench_headless_memory.py" target="_blank" rel="noopener">GitHub: scripts/bench_headless_memory.py</a></p></article>
+  <article class="issue"><h3>6 · Time to first input</h3><p>The README's second table: "Time until typed text appears on screen, across 10 interactive launches."</p><pre class="code"><code>jcode        19.1 ms     baseline
+pi           596.4 ms    31.2x slower
+Codex CLI    905.8 ms    47.4x slower
+OpenCode     1047.9 ms   54.9x slower
+Claude Code  3512.8 ms   183.9x slower</code></pre></article>
+</section>
+<div class="fig" id="swarm"><h2 class="kick">Fig. 03 ·</h2><h2 class="disp">Two sessions, one repo<span class="dot">.</span></h2><p class="sub">Cheap sessions are the point: you can run several on the same codebase.</p></div>
+<section class="issues">
+  <article class="issue"><h3>7 · What the server does</h3><p>The README's Swarm section: "Spawn two or more agents in the same repo, and they will automatically be managed by the server to allow native collaboration. When agent A edits a file that agent B has read (code shifting under its feet), the server notifies agent B. Agent B can ignore it if it is not relevant, or it can check the diff to make sure that it doesn't conflict."</p></article>
+  <article class="issue"><h3>8 · Try it with one real job</h3><p>Open two terminals in the same repo and run <code>jcode</code> in each. Give the first "fix the failing test" and the second "write the next test". When the first edits a file the second has read, the second is told.</p><p><a data-goatcounter-click="no110-readme-swarm" href="https://github.com/1jehuang/jcode#readme" target="_blank" rel="noopener">GitHub: the JCode README</a></p></article>
+</section>
+</div>
