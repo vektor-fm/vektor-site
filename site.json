@@ -603,6 +603,16 @@
       "lastmod": "2026-11-29",
       "built": true,
       "unlock": "262219173f"
+    },
+    {
+      "number": "110",
+      "title_short": "JCode, the coding-agent harness rebuilt in Rust: the install line, the RAM table, the benchmark script",
+      "section": "AI Tools",
+      "date": "12-2026",
+      "keyword": "HARNESS",
+      "lastmod": "2026-12-01",
+      "built": true,
+      "unlock": "7cb480e407"
     }
   ],
   "teardowns": [
