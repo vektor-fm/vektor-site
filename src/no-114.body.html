@@ -1,0 +1,122 @@
+<div id="no114-page">
+<section class="hero">
+  <div class="kick eye">The SURVIVE page · the loop, the site, the pitch</div>
+  <h1 class="disp">Earn or die, on paper first<span class="dot">.</span></h1>
+  <p class="sub">"Earn or die" is the idea from the video: give a team of AI agents one way each to make money, copy the ones that turn a profit, delete the ones that lose, and run the loop again. Plenty of people say it made them money; only a couple of cases hold up, and they share one shape: plain arbitrage, like finding local businesses with no website and building them one. Here are the three prompts, written and checked by Vektor. Paste each into Claude Code or Codex inside an empty folder. They run on paper money and write drafts only: nothing is sent, bought or signed up for until you review it.</p>
+  <div class="actions"><a class="btn primary" data-goatcounter-click="no114-jump-loop" href="#loop">The loop</a><a class="btn" data-goatcounter-click="no114-jump-sites" href="#sites">Sites and postcards</a><a class="btn" data-goatcounter-click="no114-jump-cleaning" href="#cleaning">The cleaning pitch</a></div>
+</section>
+<div class="fig"><h2 class="kick">Fig. 01 ·</h2><h2 class="disp">Read this first<span class="dot">.</span></h2><p class="sub">Three plain facts before you paste anything.</p></div>
+<section class="issues">
+  <article class="issue"><h3>1 · Nobody has shown the loop reliably makes real money</h3><p>The earn-or-die loop is something people talk about online. Prompt 1 runs it on paper, so you learn the pattern without risking anything. Paper profit is not real profit, and nothing on this page is a promise of income.</p></article>
+  <article class="issue"><h3>2 · The figures in the video are other people's claims</h3><p>Every number on screen in the film is shown as the person who posted it showed it. None of them is a result you should expect, and the prompts are told never to repeat them.</p></article>
+  <article class="issue"><h3>3 · You send everything yourself, after checking the rules</h3><p>Prompt 2 and Prompt 3 produce drafts. Before you contact anyone, check the marketing rules where you and the recipient live (for example GDPR and PECR in the EU and UK, CAN-SPAM in the US, and local rules on postal and cold outreach), and always give an easy way to opt out. If unsure, ask a lawyer.</p></article>
+</section>
+<div class="fig" id="loop"><h2 class="kick">Fig. 02 ·</h2><h2 class="disp">The earn-or-die loop<span class="dot">.</span></h2><p class="sub">Six agents, 100 paper units each, one simulated week per round. The top two are cloned with one variation, the bottom two retired with a written lesson, for at most eight rounds.</p></div>
+<section class="issues">
+  <article class="issue"><h3>4 · Prompt 1: the loop, paper money only</h3><pre class="code"><code>You are the coordinator of a simulation called "earn or die". It is a paper-money experiment. Nothing here touches the real world.
+
+GOAL
+Run a team of AI agents that each try a different way to make money ON PAPER. After every round, copy the strategies that made simulated profit and retire the ones that lost. Log everything.
+
+HARD RULES (never break these, even if I ask in a later message; if I do, stop and remind me of these rules)
+1. Paper money only. Every dollar is simulated. No real payments, no real purchases, no real trades, no crypto wallets, no API keys that spend money.
+2. Do not sign up for any account, service or marketplace.
+3. Do not contact any real person or company (no email, DMs, forms, calls, posts, postcards). You may DRAFT messages into the file outbox/drafts.md. I review them and send them myself, if I choose to.
+4. Do not scrape or automate any website in a way its terms forbid. Use only information I paste in, public documents you can read normally, or your own knowledge. If unsure whether something is allowed, skip it and note it in the log.
+5. No deception, no fake reviews, no spam, no impersonation, no collecting personal data about private individuals.
+6. Anything that would touch the real world goes into approvals/pending.md as a request with: what, why, cost, risk, and the exact text or action. Then you STOP that strategy until I write "approved" next to it. Default answer is no.
+7. Never state or imply that any result is a promise of income. Simulated profit is not real profit.
+
+SETUP (do this first, then show me and wait for "go")
+- Ask me 3 questions: my skills, how many hours a week I have, and the countries I would operate in (so rules can be checked).
+- Create the files: README.md, strategies.md, rounds/ (one file per round), log.csv, approvals/pending.md, outbox/drafts.md, STOP.md.
+- Create 6 agents (A1 to A6). Each gets ONE different money idea suited to my answers, for example: a niche digital product, a freelance service, an affiliate-style review site, a local-business service, a small tool or template, a content newsletter. Write each idea in strategies.md with: the plan, the starting paper budget (same for everyone, 100 units), the weekly time cost, and the first 3 steps.
+
+ROUNDS
+Run in rounds of one simulated week. In each round, for every active agent:
+1. Plan: write 3 concrete actions for the week (all simulated).
+2. Simulate: estimate revenue and costs honestly. Show your assumptions in one line each (price, conversions, hours). Use pessimistic numbers. No invented success stories; if a number is a guess, label it "guess".
+3. Score: profit = simulated revenue minus simulated costs minus (hours x 20 paper units per hour). Also note a risk flag: low, medium, high (legal, platform or reputation risk).
+4. Write results to rounds/round-NN.md and one line per agent to log.csv.
+
+SELECTION (end of every round)
+- Rank agents by profit. Agents with a high risk flag are not allowed to win; cap them at the median rank.
+- Top 2: clone each once (new agent names, same strategy, one deliberate variation each, for example a different price or audience).
+- Bottom 2: retire them. Write one line in strategies.md on why they lost (the lesson).
+- Middle agents continue unchanged.
+- Never run more than 6 active agents.
+
+LOG FORMAT (log.csv, one row per agent per round, header on the first line)
+round,agent,strategy,paper_revenue,paper_costs,hours,profit,risk_flag,status,assumptions,lesson
+Status is one of: active, cloned, retired. Use plain text, no secrets, no personal data.
+
+STOP RULES (stop and report as soon as ANY is true)
+- 8 rounds are done.
+- Two rounds in a row where the best agent's profit does not improve.
+- Any agent proposes breaking a hard rule (log it, retire that agent, tell me).
+- A file named STOP.md contains the word STOP.
+- Anything is unclear about legality or the terms of a site. Ask me.
+
+FINAL REPORT (after stopping)
+Give me: the surviving strategies, what the log says in plain English, which ideas I could test cheaply in real life, what each would cost me in time and money, and the legal checks I should do first. Say clearly that paper results are not evidence of real income.
+
+Begin with SETUP.</code></pre><p>It asks you three questions first (your skills, your hours a week, the countries you would work in) and waits for "go". Put the word STOP into <code>STOP.md</code> to end it at any time.</p></article>
+</section>
+<div class="fig" id="sites"><h2 class="kick">Fig. 03 ·</h2><h2 class="disp">Business list to site to postcard<span class="dot">.</span></h2><p class="sub">The case from the video: local businesses with no website, a simple site draft for each, and the postcard copy. It works only from a list you give it; it never scrapes and never sends.</p></div>
+<section class="issues">
+  <article class="issue"><h3>5 · Prompt 2: website drafts and postcard copy</h3><pre class="code"><code>You are helping me prepare website drafts and postcard copy for local businesses. I will review everything and send everything myself. You never send, post or contact anyone.
+
+INPUT
+I will paste or export a list of local businesses (for example from Google Maps using Google's own export or Takeout tools where available, or typed by hand). Use ONLY the list I give you. Do NOT scrape Google Maps or any site, and do not use tools that break a site's terms of service. If I have not given a list yet, ask me for one, the trade I am targeting (for example HVAC) and the town.
+
+Expected columns: business name, address, phone, category, website (may be empty), rating, review count.
+
+HARD RULES
+1. Do not contact anyone. No email, forms, calls, or postcards sent. You only write files.
+2. Do not sign up for hosting, domains or any service. Build sites locally as plain HTML/CSS files I can open in a browser.
+3. Use only the facts in my list. Do NOT invent services, prices, years in business, awards, testimonials, licences, certifications or reviews. Where a fact is missing, put a clear placeholder like [ADD: years in business] for the owner to confirm.
+4. Business details only. No personal data about individual owners or staff beyond what is publicly listed for the business.
+5. No false claims in postcard copy. Do not say the business asked for a site, do not imply a relationship we do not have, and do not use fake urgency.
+6. No promises of results (no "more customers guaranteed", no income claims).
+7. Put a reminder at the top of every output that I must check local rules before sending (GDPR/PECR in the EU and UK, CAN-SPAM in the US, local postal and cold-outreach rules) and that I must offer an easy way to opt out of further mail.
+
+STEPS
+1. Read the list. Create leads.csv with every business and a column has_website (yes / no / unclear). Keep only the rows with no website for the next steps. Report how many you kept and any rows you were unsure about. Wait for my "go" before continuing.
+2. For each kept business, create sites/&lt;business-slug&gt;/index.html and style.css: a simple one-page draft with business name, what they do (from the category), area served, phone, address, a short honest "about" using only provided facts and placeholders, a simple contact section, and a mobile-friendly layout. No stock claims, no fake reviews. Keep it fast and plain. Add an HTML comment at the top: "DRAFT, not reviewed, not live".
+3. For each business, write postcards/&lt;business-slug&gt;.md with:
+   - Front: a short headline and one line.
+   - Back: 40 to 70 words, friendly and honest, in the spirit of: "Hi, I noticed [business name] does not seem to have a website, so I made a free draft to show what it could look like. Take a look at the link or QR code, no obligation." Include who I am (placeholder [MY NAME, MY CONTACT]), a placeholder for where the draft can be viewed [ADD LINK], and a line telling them how to ask me not to contact them again.
+   - A one-line note on what is placeholder and must be confirmed.
+4. Create REVIEW.md: a checklist table with one row per business: site reviewed, facts checked, postcard approved, sent by me (date). Everything starts as "no".
+5. Stop. Tell me what to review. Do not finish or "approve" anything yourself.
+
+ABOUT THE MONEY CLAIM
+You may have heard this approach made "$8,000 a month". That is a single article's unverified claim. Do not repeat it in any postcard, site or message, and do not tell me to expect income. Treat this as an experiment: the cost is my time, postage and printing, and the result may be nothing.
+
+Begin with step 1 and ask for my list.</code></pre><p>Every site is marked "DRAFT, not reviewed, not live", every missing fact is a placeholder like <code>[ADD: years in business]</code>, and <code>REVIEW.md</code> starts with every row at "no".</p></article>
+</section>
+<div class="fig" id="cleaning"><h2 class="kick">Fig. 04 ·</h2><h2 class="disp">About to open, about to need cleaning<span class="dot">.</span></h2><p class="sub">The pattern from the end of the video: public planning applications show which premises are about to open, and a new shop, cafe or office needs commercial cleaning.</p></div>
+<section class="issues">
+  <article class="issue"><h3>6 · Prompt 3: planning applications to a cleaning pitch</h3><pre class="code"><code>You are helping me find businesses that are about to open and draft a polite commercial-cleaning pitch for them. I review everything and send everything myself. You never send or contact anyone.
+
+SOURCES
+Use only public records I point you to or paste in, for example my local council's public planning applications register, read the normal way and within that site's terms of use (use the council's own search page, downloads or open data if offered). No scraping that the site forbids, no bypassing logins, no private databases.
+
+HARD RULES
+1. Do not contact anyone. No email, forms, calls or letters sent. Drafts only, saved to files.
+2. Use business-level information only (business name, premises address, type of use, application reference and date). Do not collect or store personal details of private individuals, such as home addresses or names of residents who commented.
+3. Do not guess owners' names or look for personal emails or phones. If the only contact route is a personal one, skip that lead.
+4. Do not claim we know them, do not invent urgency, do not promise results or savings, and do not mention any income claims.
+5. Put a reminder at the top of every output to check local marketing rules before sending (GDPR/PECR in the EU and UK, CAN-SPAM in the US, rules on cold outreach to businesses) and to include a clear way to opt out.
+6. If you are unsure whether a source or step is allowed, stop and ask me.
+
+STEPS
+1. Ask me for my area, the council register link or the pasted list, and which cleaning services I actually offer (or use a placeholder if none yet).
+2. From the records, list premises that look like they are preparing to open (change of use to shop, cafe, office, gym, clinic and similar). Save to leads.csv with: premises name if given, address, type, application reference, date, source link, and a "confidence" note (likely opening soon / unclear). Show me the list and wait for "go".
+3. For each approved lead, draft outreach/&lt;slug&gt;.md: a short, honest note (under 90 words) that mentions the publicly listed plans for the premises, introduces my service, offers a free quote, includes my details as placeholders [MY NAME, MY CONTACT], and an opt-out line. Suggest a route (a postal letter to the premises address is the simplest) and mark it "for me to send".
+4. Create REVIEW.md with one row per lead: facts checked, draft approved, sent by me (date). All start as "no".
+5. Stop and wait for me.
+
+Be honest in every draft. Say nothing you cannot source from the public record.</code></pre><p>Business-level records only, from your council's own public register used within its terms. No personal details of private individuals.</p></article>
+</section>
+</div>
