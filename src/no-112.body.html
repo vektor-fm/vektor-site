@@ -1,0 +1,29 @@
+<div id="no112-page">
+<section class="hero">
+  <div class="kick eye">The PUBLISH page · the prompt, the doc, the link</div>
+  <h1 class="disp">Your agent built the site. Now it puts it live<span class="dot">.</span></h1>
+  <p class="sub">AweShell (aweshell.ai) is a free static host your AI agent can drive. Paste one prompt into Claude Code, Codex, Gemini or any agent that can run commands: it reads AweShell's setup doc, installs the <code>@aweray/aweshell-cli</code> command line tool and sets itself up. Then you ask it to publish the site, and it hands back a public HTTPS link anyone can open. Below: the exact prompt, word for word from aweshell.ai, and the setup doc it makes your agent read. Checked by Vektor on 2026-12-06.</p>
+  <div class="actions"><a class="btn primary" data-goatcounter-click="no112-jump-prompt" href="#prompt">The prompt</a><a class="btn" data-goatcounter-click="no112-jump-doc" href="#doc">The setup doc</a><a class="btn" data-goatcounter-click="no112-jump-after" href="#after">After it's live</a></div>
+</section>
+<div class="fig"><h2 class="kick">Fig. 01 ·</h2><h2 class="disp">The one prompt<span class="dot">.</span></h2><p class="sub">This is the text behind the "Copy prompt for agents to publish" button on aweshell.ai, copied exactly. Open your agent in the folder that holds your site and paste it.</p></div>
+<section class="issues" id="prompt">
+  <article class="issue"><h3>1 · Paste this into your agent</h3><pre class="code"><code>Read https://aweshell.ai/doc/cli-setup.md, install @aweray/aweshell-cli, then create an anonymous mapping or file-hosting resource.</code></pre><p>"Anonymous" means you don't need an account to get the first link. "File hosting" is the upload; "mapping" is the tunnel for a site still running on your laptop (Fig. 03).</p></article>
+  <article class="issue"><h3>2 · Then ask for the site</h3><p>Once it is set up, say it in plain words, for example: "publish the site in this folder". AweShell's own example is: "publish the HTML files in my current directory to the public internet". Your agent uploads the files, prints the link, and tells you how to claim it.</p></article>
+  <article class="issue"><h3>3 · Read it like an install script</h3><p>The prompt makes your agent install a global npm package (it runs a postinstall step and can download a platform binary) and upload your folder to AweShell's cloud. That is the point, but it is also why you should only publish files you are happy to make public.</p></article>
+</section>
+<div class="fig" id="doc"><h2 class="kick">Fig. 02 ·</h2><h2 class="disp">The setup doc<span class="dot">.</span></h2><p class="sub">The prompt's first instruction is to read <a href="https://aweshell.ai/doc/cli-setup.md" target="_blank" rel="noopener">aweshell.ai/doc/cli-setup.md</a>. Here is what it tells your agent to do, in order, so you know what you'll see in the terminal.</p></div>
+<section class="issues">
+  <article class="issue"><h3>4 · Check Node</h3><p><code>node -v</code> must show version 16 or newer (18+ recommended). If not, install Node.js LTS first.</p></article>
+  <article class="issue"><h3>5 · Install the CLI</h3><pre class="code"><code>npm install -g @aweray/aweshell-cli</code></pre><p>No global installs on your machine? <code>npx @aweray/aweshell-cli</code> works instead. <code>aweshell-cli --version</code> confirms it is on your PATH.</p></article>
+  <article class="issue"><h3>6 · Self-check</h3><pre class="code"><code>aweshell-cli doctor --format json</code></pre><p>Your agent continues only when it reports success; if not, it runs <code>aweshell-cli doctor --fix --format json</code> and checks again.</p></article>
+  <article class="issue"><h3>7 · Set up a profile</h3><pre class="code"><code>aweshell-cli context wizard --format json</code></pre><p>The wizard asks a few questions and returns the next command to run. The doc's rule: no other command before this one, and always <code>--format json</code>.</p></article>
+  <article class="issue"><h3>8 · Publish</h3><pre class="code"><code>aweshell-cli host ./site</code></pre><p>The command from the video. Point it at a folder, a single HTML file or a build folder like <code>./dist/</code>; zips work too. The link comes back in the output.</p></article>
+</section>
+<div class="fig" id="after"><h2 class="kick">Fig. 03 ·</h2><h2 class="disp">After it's live<span class="dot">.</span></h2><p class="sub">The parts of the video after the first link, each from aweshell.ai's own features page.</p></div>
+<section class="issues">
+  <article class="issue"><h3>9 · Update, same link</h3><p>Tell your agent "update the resource I just published", or re-upload from the console. AweShell: "Your original public link stays unchanged while the content is updated."</p></article>
+  <article class="issue"><h3>10 · Claim it, or it expires</h3><p>An unclaimed link has a time limit. Claim it to your AweRay account (your agent prompts you when it returns the link) and it is kept long-term. Free covers agent publishing and basic static hosting.</p></article>
+  <article class="issue"><h3>11 · A cleaner address</h3><p>In the console, open Static Hosting, pick the site and click "Custom Domain" to set a subdomain prefix (6+ characters).</p></article>
+  <article class="issue"><h3>12 · Not finished yet? Tunnel it</h3><pre class="code"><code>aweshell-cli tunnel --ip 127.0.0.1 --port 3000</code></pre><p>Serves the site running on your laptop (here on port 3000) through a secure tunnel, so a client can see it before you publish. It stops when you stop it.</p></article>
+</section>
+</div>

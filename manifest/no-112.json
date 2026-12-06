@@ -1,0 +1,21 @@
+{
+  "number": "112",
+  "title": "vektor /// no. 112 · The PUBLISH page: the exact AweShell prompt and the setup doc, so Claude Code puts your site on a live link",
+  "description": "The one prompt AweShell gives you to paste into Claude Code, Codex or Gemini, copied word for word from aweshell.ai, and the setup doc it makes your agent read. What each step does, the command that publishes a folder, how updates keep the same link, and how to keep the link long-term.",
+  "og_title": "The PUBLISH page · vektor /// no. 112",
+  "og_description": "The exact AweShell prompt and the setup doc: your agent installs the CLI, publishes the site, and hands back a public link.",
+  "og_image": "https://vektor-fm.github.io/vektor-site/og/vektor-og.png",
+  "og_alt": "Vektor · the PUBLISH page",
+  "og_url": "https://vektor-fm.github.io/vektor-site/no-112.html",
+  "canonical": "https://vektor-fm.github.io/vektor-site/no-112.html",
+  "tw_title": "The PUBLISH page · vektor /// no. 112",
+  "tw_description": "The exact AweShell prompt and the setup doc: your agent installs the CLI, publishes the site, and hands back a public link.",
+  "tw_image": "https://vektor-fm.github.io/vektor-site/og/vektor-og.png",
+  "marker": "The PUBLISH page · the prompt, the doc, the link",
+  "sticky_text": "Follow <b>@vektor.fm</b> → a new keyword every week",
+  "backref_html": "A new keyword drops every week: <b>catch it first on the reel</b>, follow @vektor.fm. <a href=\"./index.html\">Back to the index</a>",
+  "footer_meta": "/// no. 112 / publish / 12-2026 · same link, new version",
+  "copy_event": null,
+  "subscribe_track": false,
+  "slug": "no112"
+}

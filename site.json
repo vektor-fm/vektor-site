@@ -633,6 +633,16 @@
       "lastmod": "2026-12-02",
       "built": true,
       "unlock": "ef635d8195"
+    },
+    {
+      "number": "112",
+      "title_short": "AweShell: the exact prompt and the setup doc that let Claude Code put your site on a live link",
+      "section": "Claude Code",
+      "date": "12-2026",
+      "keyword": "PUBLISH",
+      "lastmod": "2026-12-06",
+      "built": true,
+      "unlock": "ef3b31f703"
     }
   ],
   "teardowns": [
