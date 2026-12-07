@@ -1,0 +1,90 @@
+<div id="no115-page">
+<section class="hero">
+  <div class="kick eye">The AUTHORITY page · the prompt, the hook, the settings</div>
+  <h1 class="disp">Give it authority up front<span class="dot">.</span></h1>
+  <p class="sub">The idea from the video: the model isn't the bottleneck any more, authority is. By default Claude Code stops to ask you before it runs a command, so an agent left alone sits waiting on you. Settle every decision in the first prompt, grant the permissions in Claude Code's settings as allow rules, and babyproof it with a hook that blocks a dangerous command and tells Claude why. Here are the two files from the video, plus the settings file that wires the hook in. Written and checked by Vektor against the Claude Code docs.</p>
+  <div class="actions"><a class="btn primary" data-goatcounter-click="no115-jump-prompt" href="#prompt">The prompt</a><a class="btn" data-goatcounter-click="no115-jump-hook" href="#hook">The hook</a><a class="btn" data-goatcounter-click="no115-jump-settings" href="#settings">The settings</a></div>
+</section>
+<div class="fig"><h2 class="kick">Fig. 01 ·</h2><h2 class="disp">The front-loading prompt<span class="dot">.</span></h2><p class="sub">Paste it into Claude Code at the start of a session, in the project folder, after you fill in THE JOB. It plans first, asks you every question in one go, waits for "go", then runs on its own and parks anything only you can do in NEEDS-ME.md.</p></div>
+<section class="issues">
+  <article class="issue" id="prompt"><h3>1 · The prompt</h3><pre class="code"><code>We decide everything now, at the start. Then I leave you to run on your own, with every sub agent you want. Every question settled up front.
+
+THE JOB
+[One paragraph: what you are building, who it is for, and what "done" looks like.]
+
+PART 1: PLANNING ONLY, NO CODE YET
+1. Read this folder and tell me in five lines what is already here.
+2. Interview me. Ask now every question you would otherwise stop to ask me later: scope, stack, design, data, naming, edge cases, what "done" means. One numbered list, at most 25 questions, with your recommended answer next to each so I can reply "ok" to most of them.
+3. When I have answered, write DECISIONS.md: every question with my answer. From then on that file is my answer to anything it covers.
+4. Write PLAN.md: the steps in order, which ones you will hand to sub agents in parallel, and the check that proves each step works (a test, a build, a script). Show me PLAN.md and wait for the word "go".
+
+PART 2: AFTER "go" (I am away, do not wait for me)
+- Work through PLAN.md to the end. Use sub agents for independent parts and give each one the parts of DECISIONS.md it needs.
+- When a question comes up that DECISIONS.md does not answer, pick the option that is easiest to undo, write it under "Decisions made on my own" in DECISIONS.md with one line of why, and keep going.
+- Test as you go. When a check fails, fix it and run it again. A step is done only when its check passes.
+- If a hook or a permission rule blocks a command, read the reason, do not try to get around it, and take another route. If there is no other route, write it in BLOCKED.md and move on to the next step.
+- Some things only I can do: API keys, payment links, buying a domain, anything that spends money, creates an account or sends a message to a real person. Never do them yourself. Put each one in NEEDS-ME.md with the exact step I have to take, use a placeholder in the code, and carry on with everything else.
+- Never write a password, key or token into a file, a commit or a message. Use placeholders and environment variables.
+- Never deploy, publish, push, or touch a production database. Work locally, on a branch.
+
+WHEN YOU ARE DONE
+Write REPORT.md: what you built, how to run it, what every check says, the decisions you made on your own, and the full NEEDS-ME.md list. Then stop.</code></pre><p>The permissions are not in the prompt on purpose. Claude Code enforces permission rules itself; instructions in a prompt shape what Claude tries to do but don't change those rules. That is what Fig. 03 is for.</p></article>
+</section>
+<div class="fig" id="hook"><h2 class="kick">Fig. 02 ·</h2><h2 class="disp">The hook that says no, and why<span class="dot">.</span></h2><p class="sub">A PreToolUse hook runs before every Bash command Claude wants to run. When it exits with code 2, Claude Code blocks the command and shows Claude whatever the script printed to stderr, so Claude can take another route instead of waking you.</p></div>
+<section class="issues">
+  <article class="issue"><h3>2 · Save as .claude/hooks/block-drop.sh</h3><pre class="code"><code>#!/bin/bash
+# .claude/hooks/block-drop.sh
+# Claude Code PreToolUse hook. It runs before every Bash command Claude wants to run.
+# If the command drops a database, the hook exits 2: Claude Code blocks the command
+# and shows Claude the reason (whatever this script prints to stderr), so Claude can
+# take another route instead of stopping to ask you.
+#
+# Needs jq (https://jqlang.org) to read the command from the hook's JSON input.
+# Make it executable once: chmod +x .claude/hooks/block-drop.sh
+# A guardrail, not a security boundary: it catches the plain command, not every way to drop a database.
+
+if ! command -v jq &gt;/dev/null 2&gt;&amp;1; then
+  echo "block-drop.sh needs jq to read the command. Install jq; until then every Bash command is blocked." &gt;&amp;2
+  exit 2
+fi
+
+cmd=$(jq -r '.tool_input.command // empty')
+if grep -qi "drop database" &lt;&lt;&lt;"$cmd"; then
+  echo "Never drop prod." &gt;&amp;2
+  exit 2
+fi
+
+# To block more, swap the grep line above for a wider pattern, for example:
+#   if grep -Eqi 'drop[[:space:]]+(database|schema|table)|dropdb' &lt;&lt;&lt;"$cmd"; then
+
+exit 0</code></pre><p>Then make it executable once: <code>chmod +x .claude/hooks/block-drop.sh</code>. It needs <code>jq</code> to read the command; without jq it blocks every Bash command and says why, rather than silently letting everything through.</p></article>
+  <article class="issue"><h3>3 · What it does not do</h3><p>It is a guardrail, not a security boundary. It matches the plain text "drop database" in the command, so it catches <code>psql -c "DROP DATABASE prod"</code> but not SQL hidden in a file or typed with extra spaces. Use the wider pattern in the comment to block more, keep backups, and give the agent a database it is allowed to break. On Windows the script runs in Git Bash or WSL.</p></article>
+</section>
+<div class="fig" id="settings"><h2 class="kick">Fig. 03 ·</h2><h2 class="disp">Where the authority lives<span class="dot">.</span></h2><p class="sub">The allow rules are the authority: commands that match run without asking. The deny rule and the hook are the fence. All three sit in one file, in the shape the Claude Code docs print.</p></div>
+<section class="issues">
+  <article class="issue"><h3>4 · Save as .claude/settings.json</h3><pre class="code"><code>{
+  "permissions": {
+    "allow": [
+      "Bash(npm run *)",
+      "Bash(git commit *)"
+    ],
+    "deny": [
+      "Bash(git push *)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "${CLAUDE_PROJECT_DIR}/.claude/hooks/block-drop.sh"
+          }
+        ]
+      }
+    ]
+  }
+}</code></pre><p>With this file, Claude Code runs your npm scripts and git commits without asking, refuses <code>git push</code>, and sends every Bash command through the hook first. Anything not allowed still asks you. Allow only commands you would approve anyway; if you already have a <code>.claude/settings.json</code>, merge these keys into it instead of replacing it. Type <code>/hooks</code> in Claude Code to check the hook is loaded.</p></article>
+</section>
+</div>

@@ -1,0 +1,21 @@
+{
+  "number": "115",
+  "title": "vektor /// no. 115 · The AUTHORITY page: the front-loading prompt, the hook script and the settings file for Claude Code",
+  "description": "Give Claude Code authority up front: a prompt that settles every decision before it runs on its own, a PreToolUse hook that blocks a command with exit 2 and tells Claude why, and the .claude/settings.json with allow rules that wires it in. Written and checked by Vektor against the Claude Code docs.",
+  "og_title": "The AUTHORITY page · vektor /// no. 115",
+  "og_description": "The front-loading prompt, the hook that blocks a command with exit 2, and the settings file with allow rules, for Claude Code.",
+  "og_image": "https://vektor-fm.github.io/vektor-site/og/vektor-og.png",
+  "og_alt": "Vektor · the AUTHORITY page",
+  "og_url": "https://vektor-fm.github.io/vektor-site/no-115.html",
+  "canonical": "https://vektor-fm.github.io/vektor-site/no-115.html",
+  "tw_title": "The AUTHORITY page · vektor /// no. 115",
+  "tw_description": "The front-loading prompt, the hook that blocks a command with exit 2, and the settings file with allow rules, for Claude Code.",
+  "tw_image": "https://vektor-fm.github.io/vektor-site/og/vektor-og.png",
+  "marker": "The AUTHORITY page · the prompt, the hook, the settings",
+  "sticky_text": "Follow <b>@vektor.fm</b> → a new keyword every week",
+  "backref_html": "A new keyword drops every week: <b>catch it first on the reel</b>, follow @vektor.fm. <a href=\"./index.html\">Back to the index</a>",
+  "footer_meta": "/// no. 115 / authority / 12-2026 · decide first, then let it run",
+  "copy_event": null,
+  "subscribe_track": false,
+  "slug": "no115"
+}

@@ -643,6 +643,16 @@
       "lastmod": "2026-12-06",
       "built": true,
       "unlock": "ef3b31f703"
+    },
+    {
+      "number": "115",
+      "title_short": "Give your AI authority up front: the front-loading prompt, the hook that blocks a command with exit 2, and the settings file",
+      "section": "Claude Code",
+      "date": "12-2026",
+      "keyword": "AUTHORITY",
+      "lastmod": "2026-12-07",
+      "built": true,
+      "unlock": "41ea805727"
     }
   ],
   "teardowns": [
