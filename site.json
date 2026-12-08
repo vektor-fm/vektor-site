@@ -653,6 +653,16 @@
       "lastmod": "2026-12-07",
       "built": true,
       "unlock": "41ea805727"
+    },
+    {
+      "number": "116",
+      "title_short": "One key per AI agent: a fine-grained GitHub token per agent, and the first steps of CISA's response checklist",
+      "section": "The Frontier",
+      "date": "12-2026",
+      "keyword": "ZONES",
+      "lastmod": "2026-12-08",
+      "built": true,
+      "unlock": "a0489d2e52"
     }
   ],
   "teardowns": [

@@ -1,0 +1,48 @@
+<div id="no116-page">
+<section class="hero">
+  <div class="kick eye">The ZONES page · one key per agent, the playbook's checklist</div>
+  <h1 class="disp">Cut one zone, not everything<span class="dot">.</span></h1>
+  <p class="sub">The idea from the video: after it detected a cyberattack early Sunday, LG Energy Solution shut down its own network systems at home and abroad, and production stopped at all fifteen of its plants (LG's filing, as reported by Reuters, AP and The Korea Herald). What's wired to what decides how much one break-in can stop, and your AI agents work the same way: one key each, or one key for all. Here is the one-key-per-agent setup on GitHub, and the first steps of the response checklist from the U.S. government's ransomware playbook, CISA's #StopRansomware Guide. Written and checked by Vektor against GitHub's docs and the guide, read 2026-12-08.</p>
+  <div class="actions"><a class="btn primary" data-goatcounter-click="no116-jump-setup" href="#setup">The setup</a><a class="btn" data-goatcounter-click="no116-jump-leak" href="#leak">When a key leaks</a><a class="btn" data-goatcounter-click="no116-jump-checklist" href="#checklist">The checklist</a></div>
+</section>
+<div class="fig"><h2 class="kick" id="setup">Fig. 01 ·</h2><h2 class="disp">One key per agent<span class="dot">.</span></h2><p class="sub">If your agents push to your repos, give each agent its own fine-grained personal access token, limited to the one repo it works on and the permissions it needs. GitHub recommends fine-grained tokens over classic ones; a classic token can access every repository you can access.</p></div>
+<section class="issues">
+  <article class="issue"><h3>1 · Make the token (once per agent)</h3><ol>
+    <li>On GitHub, click your profile picture (upper right), then <b>Settings</b>.</li>
+    <li>In the left sidebar, click <b>Developer settings</b>, then under <b>Personal access tokens</b> click <b>Fine-grained tokens</b>.</li>
+    <li>Click <b>Generate new token</b>.</li>
+    <li><b>Token name:</b> the agent's name, so you know which key is whose (for example <code>agent-docs-writer</code>).</li>
+    <li><b>Expiration:</b> pick an end date. A key that expires on its own is one less key to forget.</li>
+    <li><b>Resource owner:</b> you, or the organization that owns the repo.</li>
+    <li><b>Repository access:</b> <b>Only select repositories</b>, then pick the one repo this agent works on.</li>
+    <li><b>Permissions:</b> only what the job needs. To push code the agent needs <b>Contents: Read and write</b>; leave everything else at no access unless the job calls for it.</li>
+    <li>Generate it and copy the token once. Give it to that agent only, through its own environment variable or secret store, never in a file, a commit or a prompt.</li>
+  </ol><p>Repeat for each agent. GitHub caps you at 50 fine-grained tokens; past that, its docs point you to a GitHub App.</p></article>
+  <article class="issue"><h3>2 · Keep a one-line ledger</h3><pre class="code"><code>agent              token name           repo              permissions              expires
+docs-writer        agent-docs-writer    you/docs          Contents: read and write  2027-03-08
+test-fixer         agent-test-fixer     you/app           Contents: read and write  2027-03-08
+release-notes      agent-release-notes  you/changelog     Contents: read and write  2027-03-08</code></pre><p>One row per agent. If a row has more than one repo in it, that agent's key is a small version of the shared key: split it.</p></article>
+</section>
+<div class="fig" id="leak"><h2 class="kick">Fig. 02 ·</h2><h2 class="disp">When a key leaks<span class="dot">.</span></h2><p class="sub">With one key per agent, you cut just that zone: delete one token and every other agent keeps working. With one shared key, a leak opens every repo it can push to, and deleting it stops every agent on it at once.</p></div>
+<section class="issues">
+  <article class="issue"><h3>3 · Delete the one key</h3><ol>
+    <li>Settings → <b>Developer settings</b> → under <b>Personal access tokens</b>, <b>Fine-grained tokens</b>.</li>
+    <li>To the right of the leaked agent's token, click <b>Delete</b>.</li>
+    <li>Make that agent a new token with the steps in Fig. 01, and update only its secret.</li>
+  </ol><p>GitHub's docs also say to delete a token when it is no longer needed: when you retire an agent, retire its key.</p></article>
+</section>
+<div class="fig" id="checklist"><h2 class="kick">Fig. 03 ·</h2><h2 class="disp">The playbook's checklist<span class="dot">.</span></h2><p class="sub">CISA's #StopRansomware Guide (September 2023 version) has two parts: prevention best practices and a response checklist. The guide asks you to move through the first three response steps in sequence. Quoted from cisa.gov/stopransomware/ransomware-guide, read 2026-12-08. Naming the guide is not a claim that the LG attack was ransomware, which no source has confirmed.</p></div>
+<section class="issues">
+  <article class="issue"><h3>4 · Before: split the network into zones</h3><p>"Employ logical or physical means of network segmentation by implementing ZTA and separating various business units or departmental IT resources within your organization and maintain separation between IT and operational technology." The guide's reason: "Network segmentation can help contain the impact of any intrusion affecting your organization and prevent or limit lateral movement on the part of malicious actors."</p></article>
+  <article class="issue"><h3>5 · During: detection and analysis, the first steps</h3><ol>
+    <li><b>"Determine which systems were impacted, and immediately isolate them."</b> "If several systems or subnets appear impacted, take the network offline at the switch level." "If taking the network temporarily offline is not immediately possible, locate the network cable (e.g., ethernet) and unplug affected devices from the network or remove them from Wi-Fi to contain the infection."</li>
+    <li><b>"Power down devices if you are unable to disconnect them from the network to avoid further spread of the ransomware infection."</b> Only as a last resort: the guide says it "should be carried out only if it is not possible to temporarily shut down the network or disconnect affected hosts from the network using other means", because it destroys evidence held in memory.</li>
+    <li><b>"Triage impacted systems for restoration and recovery."</b> "Identify and prioritize critical systems for restoration on a clean network", and: "Keep track of systems and devices that are not perceived to be impacted so they can be deprioritized for restoration and recovery."</li>
+  </ol><p>The full checklist goes on to logs, threat hunting, reporting and recovery; read it on the guide's page before you need it, not during.</p></article>
+  <article class="issue"><h3>6 · The same three steps, for your agents</h3><ol>
+    <li>Find which agent's key leaked and delete that one token (Fig. 02).</li>
+    <li>If you can't tell which key leaked, delete every token that could reach the exposed repo; with one key per agent that is a short list, not all of them.</li>
+    <li>Check the repo's recent commits from that agent before you give it a new key.</li>
+  </ol></article>
+</section>
+</div>
