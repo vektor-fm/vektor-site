@@ -663,6 +663,16 @@
       "lastmod": "2026-12-08",
       "built": true,
       "unlock": "a0489d2e52"
+    },
+    {
+      "number": "117",
+      "title_short": "See your two locks: the one command that shows your connection's post-quantum second lock, what the kex line should say, and the labs' joint statement",
+      "section": "The Frontier",
+      "date": "12-2026",
+      "keyword": "LOCKS",
+      "lastmod": "2026-12-09",
+      "built": true,
+      "unlock": "6ef4e5dec0"
     }
   ],
   "teardowns": [
