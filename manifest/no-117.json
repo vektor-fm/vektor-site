@@ -1,0 +1,21 @@
+{
+  "number": "117",
+  "title": "vektor /// no. 117 · The LOCKS page: the command, what the kex line should say, and the labs' statement",
+  "description": "OpenAI and Anthropic say researchers testing unreleased models found weak spots in some of the cryptography that protects the internet, and that the post-quantum standards are not affected. Your connection's second lock is a hybrid key exchange. The one command that shows it, what its kex line should say, the one-lock case to check, and the labs' joint statement. Written and checked by Vektor.",
+  "og_title": "The LOCKS page · vektor /// no. 117",
+  "og_description": "One command shows your connection's two locks: what the kex line should say, the server to check, and the labs' joint statement.",
+  "og_image": "https://vektor-fm.github.io/vektor-site/og/vektor-og.png",
+  "og_alt": "Vektor · the LOCKS page",
+  "og_url": "https://vektor-fm.github.io/vektor-site/no-117.html",
+  "canonical": "https://vektor-fm.github.io/vektor-site/no-117.html",
+  "tw_title": "The LOCKS page · vektor /// no. 117",
+  "tw_description": "One command shows your connection's two locks: what the kex line should say, the server to check, and the labs' joint statement.",
+  "tw_image": "https://vektor-fm.github.io/vektor-site/og/vektor-og.png",
+  "marker": "The LOCKS page · the command, the kex line, the labs' statement",
+  "sticky_text": "Follow <b>@vektor.fm</b> → a new keyword every week",
+  "backref_html": "A new keyword drops every week: <b>catch it first on the reel</b>, follow @vektor.fm. <a href=\"./index.html\">Back to the index</a>",
+  "footer_meta": "/// no. 117 / locks / 12-2026 · two locks, one key",
+  "copy_event": null,
+  "subscribe_track": false,
+  "slug": "no117"
+}

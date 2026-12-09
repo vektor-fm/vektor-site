@@ -1,0 +1,38 @@
+<div id="no117-page">
+<section class="hero">
+  <div class="kick eye">The LOCKS page · the command, the kex line, the labs' statement</div>
+  <h1 class="disp">See your two locks<span class="dot">.</span></h1>
+  <p class="sub">The idea from the video: in a joint statement on 5 December 2026, Anthropic and OpenAI say that while testing unreleased models, their researchers found weaknesses in some of the cryptography that protects the internet. They name no algorithm, and they say the findings do not affect NIST's post-quantum standards. Most connections now run two locks at once: the classic key exchange plus a post-quantum one, ML-KEM, mixed into one key. Here is the one command that shows which locks your connection has, what its kex line should say, the one case to check, and the statement itself. Written and checked by Vektor against the OpenSSH release notes, Cloudflare and the statement, read 2026-12-08; the command re-run 2026-12-09.</p>
+  <div class="actions"><a class="btn primary" data-goatcounter-click="no117-jump-command" href="#command">The command</a><a class="btn" data-goatcounter-click="no117-jump-kex" href="#kex">The kex line</a><a class="btn" data-goatcounter-click="no117-jump-statement" href="#statement">The statement</a></div>
+</section>
+<div class="fig"><h2 class="kick" id="command">Fig. 01 ·</h2><h2 class="disp">The command<span class="dot">.</span></h2><p class="sub">Run it in any terminal with OpenSSH (macOS, Linux, Windows PowerShell or Git Bash). It opens an SSH connection to GitHub and prints every step of the handshake, including the key exchange.</p></div>
+<section class="issues">
+  <article class="issue"><h3>1 · Run it</h3><pre class="code"><code>ssh -v -T git@github.com</code></pre><ul>
+    <li><code>-v</code> verbose: prints the handshake as <code>debug1:</code> lines.</li>
+    <li><code>-T</code> asks for no terminal session: GitHub gives none anyway, so the connection just checks in and closes.</li>
+    <li><code>git@github.com</code> GitHub's SSH address, the one your <code>git push</code> uses.</li>
+  </ul><p>The key exchange happens before GitHub checks who you are, so the line you want prints even if you have no SSH key on GitHub. The output also shows file paths from your own machine; you don't need to share any of it.</p></article>
+  <article class="issue"><h3>2 · Only the line that matters</h3><p>On macOS, Linux or Git Bash, filter the output down to the one line:</p><pre class="code"><code>ssh -v -T git@github.com 2&gt;&amp;1 | grep "kex: algorithm"</code></pre><p>To see which OpenSSH your machine runs: <code>ssh -V</code>.</p></article>
+</section>
+<div class="fig" id="kex"><h2 class="kick">Fig. 02 ·</h2><h2 class="disp">What the kex line should say<span class="dot">.</span></h2><p class="sub">Kex is the key exchange: the maths your machine and the server use to agree a secret key over a line anyone could listen on. The name on that line tells you how many locks it has.</p></div>
+<section class="issues">
+  <article class="issue"><h3>3 · Two locks: ML-KEM (OpenSSH 10.0 or later)</h3><pre class="code"><code>debug1: kex: algorithm: mlkem768x25519-sha256</code></pre><p>Our own run, OpenSSH_10.5p1 against GitHub, 2026-12-08 and again 2026-12-09. <code>mlkem768</code> is the post-quantum lock (ML-KEM, NIST FIPS 203), <code>x25519</code> the classic one; the two answers are mixed into one key, so reading the connection means getting through both. OpenSSH 10.0 (9 April 2025): "the hybrid post-quantum algorithm mlkem768x25519-sha256 is now used by default for key agreement."</p></article>
+  <article class="issue"><h3>4 · Also two locks: sntrup761 (OpenSSH 9.x)</h3><p>A line containing <code>sntrup761x25519-sha512</code> is the older hybrid: Streamlined NTRU Prime plus x25519, two locks as well. OpenSSH 9.0 (8 April 2022) made it the default. Updating your OpenSSH moves you to ML-KEM.</p></article>
+  <article class="issue"><h3>5 · One lock: no mlkem, no sntrup</h3><p>If the name on the line has neither <code>mlkem</code> nor <code>sntrup</code> in it (for example <code>curve25519-sha256</code>), that connection ran the classic key exchange alone: one lock. That is not a claim that this maths is the weak one; the labs named none. It means the connection has no second lock to fall back on. OpenSSH 10.1 (6 October 2025) added "a warning when the connection negotiates a non-post quantum key agreement algorithm", so a recent client tells you on its own.</p></article>
+</section>
+<div class="fig" id="server"><h2 class="kick">Fig. 03 ·</h2><h2 class="disp">The one to check<span class="dot">.</span></h2><p class="sub">SSH picks the first method in your list that the server also knows. A new client against an old server drops back to whatever the server knows.</p></div>
+<section class="issues">
+  <article class="issue"><h3>6 · A server that only knows the first lock</h3><p>Ubuntu 20.04 ships OpenSSH 8.2 (Launchpad, focal: 1:8.2p1-4ubuntu0.13). OpenSSH 8.9 was the first to put a post-quantum hybrid in its default list, so a box still on 20.04 offers no second lock, and your connection to it runs one. Ubuntu 22.04 ships 8.9 and does offer one.</p><p>To check your own servers, run the same command against them and read the same line:</p><pre class="code"><code>ssh -v you@your-server 2&gt;&amp;1 | grep "kex: algorithm"</code></pre><p>On the server, <code>ssh -V</code> shows its version. The fix for the one-lock case is a newer OpenSSH on that server: 8.9 or later offers a hybrid, 10.0 or later uses ML-KEM by default.</p></article>
+  <article class="issue"><h3>7 · And the padlock in your browser</h3><p>Cloudflare, 3 December 2026: "Today, 73% of human connections to Cloudflare's network use post-quantum encryption." and, in the next breath, "But those connections still use classical certificates to prove who's on the other end." The second lock covers the key exchange, the part the video is about; the certificate that proves which site you reached is still classical.</p></article>
+</section>
+<div class="fig" id="statement"><h2 class="kick">Fig. 04 ·</h2><h2 class="disp">The labs' statement<span class="dot">.</span></h2><p class="sub">Joint statement from Anthropic and OpenAI on recent advances in cryptography, 5 December 2026. Quoted from the page; read it whole.</p></div>
+<section class="issues">
+  <article class="issue"><h3>8 · In their words</h3><ul>
+    <li>"while testing unreleased models, researchers at Anthropic and OpenAI separately found weaknesses in some of the cryptography that protects the internet."</li>
+    <li>"The weaknesses are in the underlying mathematics and have always existed."</li>
+    <li>"These findings do not affect NIST's post-quantum standards and they aren't an immediate threat to the public."</li>
+    <li>On their own systems: "bringing forward the migration of our own systems from several years out to the first half of 2027, with critical systems finishing migration earlier."</li>
+    <li>"not publishing our methods or exact discovery timelines"</li>
+  </ul><p>What it does not say: which algorithm is affected. It names none.</p><p><a href="https://www.anthropic.com/news/joint-statement-cryptography" target="_blank" rel="noopener">Read the statement on anthropic.com</a> · <a href="https://openai.com/index/joint-statement-recent-advances-cryptography" target="_blank" rel="noopener">the same statement on openai.com</a> · <a href="https://blog.cloudflare.com/project-quantum-leap" target="_blank" rel="noopener">Cloudflare, Project Quantum Leap</a> · <a href="https://www.openssh.com/releasenotes.html" target="_blank" rel="noopener">OpenSSH release notes</a></p></article>
+</section>
+</div>
