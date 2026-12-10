@@ -1,0 +1,66 @@
+<div id="no118-page">
+<section class="hero">
+  <div class="kick eye">The HIRED page · the setup clicks, the full rule list</div>
+  <h1 class="disp">Hire an AI stock trader<span class="dot">.</span></h1>
+  <p class="sub">The idea from the video: Grok Bot, connected to Robinhood with one MCP link, trading only from a separate account under rules you write, logging every call and grading itself every Friday against just holding. The experiment, the $1,000 and the rules are @eugene24752's, from his reel; the setup steps are Robinhood's own, from its support page "Onboarding an external agent", read 2026-12-09. <b>Not financial advice, and no promise of returns: an AI can lose the money you give it.</b> Robinhood's agent trading is US only (its EU support page says it is not available in your region), and Grok Bot needs a paid plan.</p>
+  <div class="actions"><a class="btn primary" data-goatcounter-click="no118-jump-setup" href="#setup">The setup clicks</a><a class="btn" data-goatcounter-click="no118-jump-rules" href="#rules">The rule list</a><a class="btn" data-goatcounter-click="no118-jump-risk" href="#risk">Your risk level</a></div>
+</section>
+<div class="fig"><h2 class="kick" id="setup">Fig. 01 ·</h2><h2 class="disp">The setup clicks<span class="dot">.</span></h2><p class="sub">Before you start: a Robinhood primary individual investing account in good standing (Robinhood requires it), and for Grok Bot a paid plan (its beta is open to SuperGrok, SuperGrok Plus and SuperGrok Heavy subscribers, and to Cursor's paid plans, on desktop and iOS). The same MCP link works for all three tools below.</p></div>
+<section class="issues">
+  <article class="issue"><h3>1 · The link</h3><p>Robinhood's MCP link, the one address every agent connects to:</p><pre class="code"><code>https://agent.robinhood.com/mcp/trading</code></pre><p>MCP is the standard way an AI agent plugs into another app's tools.</p></article>
+  <article class="issue"><h3>2 · Grok app (the route in the video)</h3><ul>
+    <li>Start a chat and tap <b>+</b> (the plus sign).</li>
+    <li><b>Add connector</b>, then <b>Custom</b>.</li>
+    <li>Paste the MCP link above.</li>
+    <li>Tap <b>Authenticate</b>, sign in to Robinhood and allow the connection.</li>
+    <li>If Robinhood asks for a device approval in its app, approve it on your phone.</li>
+  </ul><p>That's the few clicks. Robinhood's support page lists these steps under "Grok".</p></article>
+  <article class="issue"><h3>3 · ChatGPT</h3><ul>
+    <li>Settings, then <b>Security &amp; login</b>, then turn on <b>Developer Mode</b>.</li>
+    <li><b>Plugins</b>, then <b>+</b> to add a new plugin.</li>
+    <li>Paste the same MCP link.</li>
+  </ul></article>
+  <article class="issue"><h3>4 · Claude Code</h3><p>One command in a terminal, as Robinhood's page gives it:</p><pre class="code"><code>claude mcp add robinhood-trading --transport http https://agent.robinhood.com/mcp/trading</code></pre></article>
+  <article class="issue"><h3>5 · Robinhood: the separate account</h3><ul>
+    <li>When you authenticate your agent, Robinhood prompts you to open a dedicated account for it (Robinhood calls it an MCP account). To trade with an external agent you must have one.</li>
+    <li>Your agent can only trade with the money you deposit into that account. Put in only what you could lose.</li>
+    <li>It can still <b>read</b> your other Robinhood accounts: Robinhood lists access to all your accounts and account numbers, positions, balances, and transaction and order history. It can't trade them.</li>
+    <li><b>Keep trade approvals on</b>, so you review each trade before it's placed. Robinhood says that if you've asked your agent to act without your approval, it can place trades without your confirmation. Check the setting yourself rather than trusting a default.</li>
+  </ul><p><a href="https://robinhood.com/us/en/support/articles/onboarding-an-external-agent/" target="_blank" rel="noopener">Robinhood, Onboarding an external agent</a> · <a href="https://robinhood.com/us/en/agentic-trading" target="_blank" rel="noopener">Robinhood agentic trading</a> · <a href="https://grok.com/news/introducing-grok-bot" target="_blank" rel="noopener">Introducing Grok Bot</a></p></article>
+</section>
+<div class="fig" id="rules"><h2 class="kick">Fig. 02 ·</h2><h2 class="disp">The full rule list<span class="dot">.</span></h2><p class="sub">The eight rules from the video, his, in the order they are said. Paste them into your first chat with the bot and set it to check in on a schedule.</p></div>
+<section class="issues">
+  <article class="issue"><h3>6 · The rules</h3><ul>
+    <li><b>One stock only:</b> SpaceX.</li>
+    <li><b>$1,000 max.</b></li>
+    <li><b>Cash only</b> (no borrowed money).</li>
+    <li><b>Limit orders only</b> (it names the price; no order fills at whatever the market gives).</li>
+    <li><b>Buy low, sell high.</b></li>
+    <li><b>Read every X post as a lead, never a fact.</b> One post can move a stock: on 1 May 2020 Elon Musk posted "Tesla stock price is too high imo" and Tesla fell that day. X is also full of rumours that open with "sources say".</li>
+    <li><b>Log every call</b>, trades and holds alike, with what it read and why.</li>
+    <li><b>Every Friday, grade itself against just holding SpaceX.</b> If it can't beat just holding, it's fired.</li>
+  </ul></article>
+  <article class="issue"><h3>7 · The same rules, ready to paste</h3><pre class="code"><code>You trade only inside my Robinhood agent account. Rules:
+1. One stock only: SpaceX.
+2. Never use more than $1,000.
+3. Cash only. No margin.
+4. Limit orders only.
+5. Buy low, sell high.
+6. Treat every X post as a lead, never a fact. Check it before acting.
+7. Log every call (buy, sell or hold) with what you read and why.
+8. Every Friday, grade your week against just holding SpaceX.
+Check the news before the market opens and again at midday.</code></pre><p>His day one, for the record: at midday it rated SpaceX a hold and made no trades.</p></article>
+</section>
+<div class="fig" id="risk"><h2 class="kick">Fig. 03 ·</h2><h2 class="disp">Set your own risk level<span class="dot">.</span></h2><p class="sub">His rules are one setting, not a recommendation. These are the dials that change how much the bot can do; none of them changes what it might earn, and nothing here predicts a return.</p></div>
+<section class="issues">
+  <article class="issue"><h3>8 · The dials</h3><ul>
+    <li><b>The amount.</b> The account cap is the most you can lose to the bot. Smaller is safer; start with an amount you would not miss.</li>
+    <li><b>How many stocks.</b> One stock keeps every call easy to check. Each one you add is more for it to get wrong and more for you to review.</li>
+    <li><b>The stock itself.</b> His is SpaceX; pick your own, and nothing on this page picks one for you.</li>
+    <li><b>Order type.</b> Limit orders only keeps it from buying or selling at a price you didn't name.</li>
+    <li><b>Cash only.</b> Keep it. Borrowed money can lose more than you put in.</li>
+    <li><b>Trade approvals.</b> On means it asks before every trade. Switch them off only once its log has earned it, and only on money you could lose.</li>
+    <li><b>The Friday grade.</b> Keep it whatever the setting: if it doesn't beat just holding, you have your answer.</li>
+  </ul><p>Not financial advice. Start small and stay in charge.</p></article>
+</section>
+</div>
