@@ -683,6 +683,16 @@
       "lastmod": "2026-12-10",
       "built": true,
       "unlock": "e9a3ca5bbf"
+    },
+    {
+      "number": "119",
+      "title_short": "The PAUSE page: Dario Amodei's essay on delaying his next model and TIME's Person of the Year piece, each in plain words",
+      "section": "The Frontier",
+      "date": "12-2026",
+      "keyword": "PAUSE",
+      "lastmod": "2026-12-11",
+      "built": true,
+      "unlock": "b26d02a8bb"
     }
   ],
   "teardowns": [
