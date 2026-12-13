@@ -1,0 +1,34 @@
+<div id="no120-page">
+<section class="hero">
+  <div class="kick eye">The TICKER page · the setup, four free sources</div>
+  <h1 class="disp">A mini terminal from free data<span class="dot">.</span></h1>
+  <p class="sub">A Bloomberg Terminal costs around $30,000 a year (a third-party figure: Bloomberg publishes no price list). A mini version comes down to four kinds of data, prices, filings, macro and news, and each one has a free source. Below: the setup, written as a plain description you can give an AI app builder such as Replit, then the four sources with one line each. <b>What it is not:</b> not financial advice, and no promise of returns or trading results. The data is free; an AI app builder may bill its own credits (Replit's Agent uses effort-based credits).</p>
+  <div class="actions"><a class="btn primary" data-goatcounter-click="no120-jump-setup" href="#setup">The setup</a><a class="btn" data-goatcounter-click="no120-jump-sources" href="#sources">The four sources</a></div>
+</section>
+<div class="fig"><h2 class="kick" id="setup">Fig. 01 ·</h2><h2 class="disp">The setup<span class="dot">.</span></h2><p class="sub">In the video, one line goes to Replit: "put these four feeds in one dashboard". Here is that line written out as a fuller description to try. It is a starting point, not the exact prompt behind the build in the video, and not something we have run end to end.</p></div>
+<section class="issues">
+  <article class="issue"><h3>1 · The description to try</h3><pre class="code"><code>Build me a dashboard that works like a mini financial terminal, using only free data.
+
+Four tabs:
+1. Markets: daily prices and a short price chart for each stock on my watch list, from the yfinance Python library.
+2. Fundamentals: each company's latest filings (10-K, 10-Q, 8-K) and key balance-sheet numbers, from the SEC EDGAR APIs on data.sec.gov (no API key needed).
+3. Macro: interest rates and inflation, for example the 10-year and 2-year Treasury yields, the fed funds rate and CPI, from the FRED API (free API key).
+4. News: the latest Yahoo Finance headlines for each stock, each one scored positive, negative or neutral by the FinBERT model (ProsusAI/finbert on Hugging Face).
+
+A watch list table on the first screen with one row per stock and three columns: price, last filing, and news score.
+
+My watch list: AAPL, MSFT, NVDA, AMZN, TSLA.</code></pre><p>Swap the tickers for your own. Keep the FRED key out of any code you share.</p></article>
+</section>
+<div class="fig" id="sources"><h2 class="kick">Fig. 02 ·</h2><h2 class="disp">The four free sources<span class="dot">.</span></h2><p class="sub">One plain line on each, read at the source on 2026-12-12. Check each page's terms before you build anything commercial on it.</p></div>
+<section class="issues">
+  <article class="issue"><h3>2 · Prices and charts: yfinance</h3><p>A free Python library that fetches market data from Yahoo Finance. It is unofficial (not affiliated with or vetted by Yahoo) and its README says it is intended for research and educational purposes.</p><pre class="code"><code>pip install yfinance</code></pre><p><a href="https://github.com/ranaroussi/yfinance" target="_blank" rel="noopener">github.com/ranaroussi/yfinance</a></p></article>
+  <article class="issue"><h3>3 · Earnings and balance sheets: SEC EDGAR APIs</h3><p>The SEC's own APIs on data.sec.gov: every company's filing history and the reported figures from forms such as 10-Q, 10-K and 8-K. The SEC says these APIs do not require any authentication or API keys.</p><p><a href="https://www.sec.gov/search-filings/edgar-application-programming-interfaces" target="_blank" rel="noopener">SEC, EDGAR Application Programming Interfaces</a></p></article>
+  <article class="issue"><h3>4 · Rates and inflation: FRED API</h3><p>FRED is the economic database of the Federal Reserve Bank of St. Louis: Treasury yields, the fed funds rate, inflation, unemployment and more. The API needs a free account and a free key per application. Some series are owned by third parties and carry their own copyright terms.</p><p><a href="https://fred.stlouisfed.org/docs/api/fred/" target="_blank" rel="noopener">FRED API documentation</a></p></article>
+  <article class="issue"><h3>5 · News: Yahoo Finance headlines + FinBERT</h3><ul>
+    <li><b>The headlines:</b> Yahoo Finance's RSS feed gives the latest headlines per ticker, for example <a href="https://feeds.finance.yahoo.com/rss/2.0/headline?s=AAPL,NVDA" target="_blank" rel="noopener">AAPL and NVDA</a>.</li>
+    <li><b>The score:</b> FinBERT, by Prosus AI, is an open model that reads financial text and scores it positive, negative or neutral. In our own local run it scored the Yahoo headline about an Nvidia-backed firm's stalled deal 96% negative (0.956).</li>
+    <li><b>The licence:</b> CC BY-NC-SA 4.0, which restricts commercial use.</li>
+  </ul><p><a href="https://huggingface.co/ProsusAI/finbert" target="_blank" rel="noopener">huggingface.co/ProsusAI/finbert</a></p></article>
+  <article class="issue"><h3>6 · The one-line version</h3><p>Prices from yfinance, filings from EDGAR, macro from FRED, news scored by FinBERT: four free feeds, one description to an AI app builder, one dashboard with a tab each, minus the $30,000 a year.</p></article>
+</section>
+</div>
