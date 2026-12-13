@@ -693,6 +693,16 @@
       "lastmod": "2026-12-11",
       "built": true,
       "unlock": "b26d02a8bb"
+    },
+    {
+      "number": "120",
+      "title_short": "Build a mini terminal from free data: the setup to give Replit and the four free sources (yfinance, SEC EDGAR, FRED, FinBERT)",
+      "section": "AI Tools",
+      "date": "12-2026",
+      "keyword": "TICKER",
+      "lastmod": "2026-12-13",
+      "built": true,
+      "unlock": "51795f8ee1"
     }
   ],
   "teardowns": [

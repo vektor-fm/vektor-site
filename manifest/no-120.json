@@ -1,0 +1,21 @@
+{
+  "number": "120",
+  "title": "vektor /// no. 120 · The TICKER page: build a mini terminal from four free data sources",
+  "description": "The setup from the video and all four free sources behind a mini Bloomberg-style terminal: yfinance for prices, the SEC EDGAR APIs for filings, the FRED API for rates and inflation, and Yahoo Finance headlines scored by the open FinBERT model. One plain description to give an AI app builder such as Replit, and one line on each source, its key and its licence. Not financial advice. Written and checked by Vektor against each source page.",
+  "og_title": "The TICKER page · vektor /// no. 120",
+  "og_description": "A Bloomberg terminal costs around $30,000 a year. The four free data sources behind a mini version, and the setup to describe to an AI app builder.",
+  "og_image": "https://vektor-fm.github.io/vektor-site/og/vektor-og.png",
+  "og_alt": "Vektor · the TICKER page",
+  "og_url": "https://vektor-fm.github.io/vektor-site/no-120.html",
+  "canonical": "https://vektor-fm.github.io/vektor-site/no-120.html",
+  "tw_title": "The TICKER page · vektor /// no. 120",
+  "tw_description": "A Bloomberg terminal costs around $30,000 a year. The four free data sources behind a mini version, and the setup to describe to an AI app builder.",
+  "tw_image": "https://vektor-fm.github.io/vektor-site/og/vektor-og.png",
+  "marker": "The TICKER page · the setup, four free sources",
+  "sticky_text": "Follow <b>@vektor.fm</b> → a new keyword every week",
+  "backref_html": "A new keyword drops every week: <b>catch it first on the reel</b>, follow @vektor.fm. <a href=\"./index.html\">Back to the index</a>",
+  "footer_meta": "/// no. 120 / ticker / 12-2026 · read at the source",
+  "copy_event": null,
+  "subscribe_track": false,
+  "slug": "no120"
+}
