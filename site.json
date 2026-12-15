@@ -703,6 +703,16 @@
       "lastmod": "2026-12-13",
       "built": true,
       "unlock": "51795f8ee1"
+    },
+    {
+      "number": "121",
+      "title_short": "MCP vs ACP: Claude Code and Codex in Zed over ACP, and T3 Code in one command (npx t3@latest)",
+      "section": "AI Tools",
+      "date": "12-2026",
+      "keyword": "ACP",
+      "lastmod": "2026-12-15",
+      "built": true,
+      "unlock": "126fac91b3"
     }
   ],
   "teardowns": [
