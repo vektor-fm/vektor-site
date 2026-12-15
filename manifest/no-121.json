@@ -1,0 +1,21 @@
+{
+  "number": "121",
+  "title": "vektor /// no. 121 · The ACP page: Claude Code and Codex in Zed, T3 Code in one command",
+  "description": "The setup from the video: Claude Code and Codex in Zed over ACP, the Agent Client Protocol, and T3 Code in one command (npx t3@latest). MCP is the agent reaching out to its tools; ACP is you reaching in to the agent from the app you like. Each agent needs ACP support or a small adapter, and you still pay each provider separately. Written by Vektor from each vendor page.",
+  "og_title": "The ACP page · vektor /// no. 121",
+  "og_description": "MCP vs ACP: get Claude Code out of the terminal. The setup for Zed and T3 Code, from each vendor page.",
+  "og_image": "https://vektor-fm.github.io/vektor-site/og/vektor-og.png",
+  "og_alt": "Vektor · the ACP page",
+  "og_url": "https://vektor-fm.github.io/vektor-site/no-121.html",
+  "canonical": "https://vektor-fm.github.io/vektor-site/no-121.html",
+  "tw_title": "The ACP page · vektor /// no. 121",
+  "tw_description": "MCP vs ACP: get Claude Code out of the terminal. The setup for Zed and T3 Code, from each vendor page.",
+  "tw_image": "https://vektor-fm.github.io/vektor-site/og/vektor-og.png",
+  "marker": "The ACP page · the setup for Zed and T3 Code",
+  "sticky_text": "Follow <b>@vektor.fm</b> → a new keyword every week",
+  "backref_html": "A new keyword drops every week: <b>catch it first on the reel</b>, follow @vektor.fm. <a href=\"./index.html\">Back to the index</a>",
+  "footer_meta": "/// no. 121 / acp / 12-2026 · read at the source",
+  "copy_event": null,
+  "subscribe_track": false,
+  "slug": "no121"
+}

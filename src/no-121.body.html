@@ -1,0 +1,29 @@
+<div id="no121-page">
+<section class="hero">
+  <div class="kick eye">The ACP page · the setup for Zed and T3 Code</div>
+  <h1 class="disp">Get your agent out of the terminal<span class="dot">.</span></h1>
+  <p class="sub">MCP is the agent reaching out to its tools. ACP, the Agent Client Protocol, is you reaching in to the agent from the app you like. It is an open standard from Zed, the editor company, and it sets how a coding agent talks to the app around it. Below: Claude Code and Codex in Zed over ACP, then T3 Code in one command. <b>What it is not:</b> not magic. Each agent needs ACP support or a small adapter, and you still pay each provider separately. Each setup is written as its vendor documents it, not as something we ran end to end.</p>
+  <div class="actions"><a class="btn primary" data-goatcounter-click="no121-jump-zed" href="#zed">Zed</a><a class="btn" data-goatcounter-click="no121-jump-t3" href="#t3">T3 Code</a></div>
+</section>
+<div class="fig"><h2 class="kick" id="zed">Fig. 01 ·</h2><h2 class="disp">Claude Code and Codex in Zed<span class="dot">.</span></h2><p class="sub">In Zed, an external agent runs as its own process and talks to the editor over ACP. The agent keeps its own login, billing, model choice and tools; Zed gives it the window, the live diff and the approve-or-deny prompts. Read at the source on 2026-12-14.</p></div>
+<section class="issues">
+  <article class="issue"><h3>1 · Add the agent</h3><p>Open the command palette and run the ACP registry, or go to Agent Settings, External Agents, Add Agent. Pick Claude (Claude Code) or Codex.</p><pre class="code"><code>zed: acp registry</code></pre><p><a href="https://zed.dev/docs/ai/external-agents" target="_blank" rel="noopener">Zed docs: External Agents</a></p></article>
+  <article class="issue"><h3>2 · Claude Code over ACP</h3><p>Claude Code reaches Zed through a small adapter, claude-agent-acp, which wraps the Claude Agent SDK and runs the real <code>claude</code> CLI under the hood. You follow its edits across files in real time and approve changes one by one. The Claude agent owns its own sign-in and billing, and it can read its own MCP configuration, so your MCP servers come with it.</p><ul>
+    <li><a href="https://zed.dev/blog/claude-code-via-acp" target="_blank" rel="noopener">Zed blog: Claude Code via ACP</a></li>
+    <li><a href="https://github.com/agentclientprotocol/claude-agent-acp" target="_blank" rel="noopener">github.com/agentclientprotocol/claude-agent-acp</a> (Apache-2.0)</li>
+  </ul></article>
+  <article class="issue"><h3>3 · Codex over ACP</h3><p>Codex runs in Zed the same way, as an external agent over ACP, with its own sign-in. Zed says it does not charge for use of external agents; the agent's provider bills you as usual.</p><p><a href="https://zed.dev/blog/codex-is-live-in-zed" target="_blank" rel="noopener">Zed blog: Codex is live in Zed</a></p></article>
+</section>
+<div class="fig" id="t3"><h2 class="kick">Fig. 02 ·</h2><h2 class="disp">T3 Code in one command<span class="dot">.</span></h2><p class="sub">An open source app (MIT-licensed source code) that runs Claude Code, Codex, OpenCode and any ACP agent in one window, on the subscriptions you already have. It does not resell tokens: it drives the agents you are already signed in to. Read at the source on 2026-12-14.</p></div>
+<section class="issues">
+  <article class="issue"><h3>4 · Try it once, no install</h3><pre class="code"><code>npx t3@latest</code></pre><p>Sign in to each agent the way it normally signs in, for Claude Code:</p><pre class="code"><code>claude auth login</code></pre><p>The MIT license covers the source code only, not T3 Tools' name or marks. <a href="https://github.com/pingdotgg/t3code" target="_blank" rel="noopener">github.com/pingdotgg/t3code</a></p></article>
+</section>
+<div class="fig"><h2 class="kick">Fig. 03 ·</h2><h2 class="disp">MCP vs ACP, in one line<span class="dot">.</span></h2></div>
+<section class="issues">
+  <article class="issue"><h3>5 · Out and in</h3><p>MCP connects an agent to the tools it uses, GitHub, your database, in one format instead of a custom connection per tool. ACP connects your app to the agent, so an editor supports many agents with one integration instead of one per agent.</p><ul>
+    <li><a href="https://modelcontextprotocol.io/docs/getting-started/intro" target="_blank" rel="noopener">MCP: introduction</a></li>
+    <li><a href="https://agentclientprotocol.com/overview/introduction" target="_blank" rel="noopener">ACP: introduction</a></li>
+    <li><a href="https://zed.dev/blog/jetbrains-on-acp" target="_blank" rel="noopener">Zed blog: JetBrains on ACP</a></li>
+  </ul></article>
+</section>
+</div>
