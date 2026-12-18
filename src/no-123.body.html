@@ -1,0 +1,37 @@
+<div id="no123-page">
+<section class="hero">
+  <div class="kick eye">The PUSHBACK page · all five fixes</div>
+  <h1 class="disp">Five ways to make AI push back<span class="dot">.</span></h1>
+  <p class="sub">Stanford found AI agrees with you 49% more often than a person would (the study's average across the models it tested, as reported by TechCrunch). Below: the prompts and the setup for all five fixes from the video, easy to serious. The prompts are ours, written from the video; the LLM Council setup is its README, read on 2026-12-17. These make the model argue with you; nobody has measured how much less it flatters you.</p>
+  <div class="actions"><a class="btn primary" data-goatcounter-click="no123-jump-prompts" href="#prompts">The prompts</a><a class="btn" data-goatcounter-click="no123-jump-council" href="#council">The LLM Council setup</a></div>
+</section>
+<div class="fig"><h2 class="kick" id="prompts">Fig. 01 ·</h2><h2 class="disp">Fixes 1 to 4: the prompts<span class="dot">.</span></h2><p class="sub">No install. Paste them into Claude, ChatGPT or any chat.</p></div>
+<section class="issues">
+  <article class="issue"><h3>1 · Ask it flat</h3><p>Stop handing it the answer inside your question. A leading question gets a yes:</p><pre class="code"><code>Posting every day's going to grow my account, right?</code></pre><p>Ask the same thing flat, and ask for the case against it:</p><pre class="code"><code>Is posting every day worth it, and what's the case against it?</code></pre></article>
+  <article class="issue"><h3>2 · Pin a pushback rule</h3><p>Put one rule in your project instructions (a Claude Project's instructions field), or in your CLAUDE.md if you use Claude Code, so it holds for every chat:</p><pre class="code"><code>Judge my ideas on their merits, and don't change your answer because I pushed back.</code></pre><p><a href="https://code.claude.com/docs/en/memory" target="_blank" rel="noopener">code.claude.com/docs/en/memory</a> (how CLAUDE.md works)</p></article>
+  <article class="issue"><h3>3 · Devil's advocate pass</h3><p>Paste the idea and ask for the biggest reasons it fails:</p><pre class="code"><code>Play devil's advocate on this idea. What are the biggest reasons it fails? Don't soften it.
+
+[paste your idea]</code></pre></article>
+  <article class="issue"><h3>4 · Critical thinking check</h3><p>Have it flag every claim you haven't backed and every hole in your reasoning:</p><pre class="code"><code>Check this for critical thinking. Flag every claim I haven't backed up and every hole in my reasoning.
+
+[paste your idea]</code></pre></article>
+</section>
+<div class="fig" id="council"><h2 class="kick">Fig. 02 ·</h2><h2 class="disp">Fix 5: Karpathy's LLM Council<span class="dot">.</span></h2><p class="sub">Open source on GitHub: "a simple, local web app" where your question goes to several models, each ranks the others' answers with the names hidden, and a Chairman model writes the final answer. The default council is four models.</p></div>
+<section class="issues">
+  <article class="issue"><h3>5 · Set up the council</h3><p>From the README. You need uv, Node with npm, and an OpenRouter API key with purchased credits (every model call is paid). The author says it is provided as is and he will not support it.</p><pre class="code"><code>git clone https://github.com/karpathy/llm-council
+cd llm-council
+uv sync
+cd frontend
+npm install
+cd ..</code></pre><p>Create a <code>.env</code> file in the project root with your key:</p><pre class="code"><code>OPENROUTER_API_KEY=sk-or-v1-...</code></pre><p>Optional: change the council and the chairman in <code>backend/config.py</code>. Then start it and open http://localhost:5173:</p><pre class="code"><code>./start.sh</code></pre><ul>
+    <li><a href="https://github.com/karpathy/llm-council" target="_blank" rel="noopener">github.com/karpathy/llm-council</a></li>
+  </ul></article>
+</section>
+<div class="fig" id="sources"><h2 class="kick">Fig. 03 ·</h2><h2 class="disp">Sources<span class="dot">.</span></h2></div>
+<section class="issues">
+  <article class="issue"><h3>Read at the source</h3><ul>
+    <li><a href="https://techcrunch.com/2026/03/28/stanford-study-outlines-dangers-of-asking-ai-chatbots-for-personal-advice/" target="_blank" rel="noopener">TechCrunch: Stanford study outlines dangers of asking AI chatbots for personal advice</a> (the 49%: AI "validated user behavior an average of 49% more often than humans", across 11 models tested)</li>
+    <li><a href="https://github.com/karpathy/llm-council" target="_blank" rel="noopener">karpathy/llm-council README</a></li>
+  </ul><p>Adapted from @itsmariahbrunner's reel. Not affiliated with Anthropic, Stanford, OpenRouter or Andrej Karpathy.</p></article>
+</section>
+</div>

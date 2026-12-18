@@ -713,6 +713,36 @@
       "lastmod": "2026-12-15",
       "built": true,
       "unlock": "126fac91b3"
+    },
+    {
+      "number": "122",
+      "title_short": "Six design sites: Prompt Motion, Eyecandy, React Bits, MotionSites, Savee and Motionographer, and how to hand Claude a reference",
+      "section": "AI Tools",
+      "date": "12-2026",
+      "keyword": "INSPO",
+      "lastmod": "2026-12-16",
+      "built": true,
+      "unlock": "f9868f8c52"
+    },
+    {
+      "number": "123",
+      "title_short": "Five fixes for an AI that tells you what you want to hear: the flat question, a pushback rule, devil's advocate, a critical thinking check and Karpathy's LLM Council",
+      "section": "AI Tools",
+      "date": "12-2026",
+      "keyword": "PUSHBACK",
+      "lastmod": "2026-12-17",
+      "built": true,
+      "unlock": "67f2ceae54"
+    },
+    {
+      "number": "125",
+      "title_short": "A humanizer skill from Wikipedia’s list of AI tells: blader/humanizer in one line, or your own /humanizer made with skill creator",
+      "section": "AI Tools",
+      "date": "12-2026",
+      "keyword": "TELLS",
+      "lastmod": "2026-12-18",
+      "built": true,
+      "unlock": "e58acb4534"
     }
   ],
   "teardowns": [

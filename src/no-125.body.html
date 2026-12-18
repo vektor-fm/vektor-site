@@ -1,0 +1,34 @@
+<div id="no125-page">
+<section class="hero">
+  <div class="kick eye">The TELLS page · the skill and the setup</div>
+  <h1 class="disp">Make Claude stop sounding like AI<span class="dot">.</span></h1>
+  <p class="sub">Two ways, both from the video. Install the public humanizer skill in one line, or build your own in one Claude chat from Wikipedia's Signs of AI writing page. The install lines are from the blader/humanizer README, read on 2026-12-18; the prompts are ours, written from the video. A humanizer edits how text reads; nobody here claims it gets past an AI detector.</p>
+  <div class="actions"><a class="btn primary" data-goatcounter-click="no125-jump-install" href="#install">Install the skill</a><a class="btn" data-goatcounter-click="no125-jump-build" href="#build">Build your own</a></div>
+</section>
+<div class="fig"><h2 class="kick" id="install">Fig. 01 ·</h2><h2 class="disp">The skill on GitHub: blader/humanizer<span class="dot">.</span></h2><p class="sub">"Agent skill that removes signs of AI-generated writing from text." Its README says it checks 26 writing patterns drawn from Wikipedia's Signs of AI writing and real edits. MIT licence.</p></div>
+<section class="issues">
+  <article class="issue"><h3>1 · Install it</h3><p>The one-line install from the README:</p><pre class="code"><code>npx skills add blader/humanizer</code></pre><p>In Claude Code (2.1.142 or newer), the README's plugin route:</p><pre class="code"><code>/plugin marketplace add blader/humanizer
+/plugin install humanizer@humanizer</code></pre><p>In Claude.ai or Claude Desktop: download the repo as a ZIP (Code, then Download ZIP) and upload it as a skill in Settings. No terminal at all? The README says you can open its SKILL.md, copy it into your chat and paste your draft underneath.</p></article>
+  <article class="issue"><h3>2 · Use it</h3><p>Type the slash command in front of your draft, in clients that support skill shortcuts:</p><pre class="code"><code>/humanizer [paste your draft]</code></pre><p>Or ask in plain words, as the README shows:</p><pre class="code"><code>Humanize this:
+[paste your draft]</code></pre><p>The README's own warning: it can add a fact that is not in your draft, so check new details before you publish, or ask it to use only the facts you supplied.</p><ul>
+    <li><a href="https://github.com/blader/humanizer" target="_blank" rel="noopener">github.com/blader/humanizer</a></li>
+  </ul></article>
+</section>
+<div class="fig" id="build"><h2 class="kick">Fig. 02 ·</h2><h2 class="disp">Build your own in one chat<span class="dot">.</span></h2><p class="sub">The steps from the video, in order, in one Claude chat. Wikipedia's editors (WikiProject AI Cleanup) keep the list as a field guide for spotting AI-written text.</p></div>
+<section class="issues">
+  <article class="issue"><h3>1 · Set the rule</h3><pre class="code"><code>From now on, everything I give you gets rewritten so it reads like a real person typed it.</code></pre></article>
+  <article class="issue"><h3>2 · Point it at Wikipedia</h3><pre class="code"><code>Read Wikipedia's page "Signs of AI writing" (https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing) and pull every tell on that page into one list.</code></pre><p>If your Claude cannot browse, open the page yourself and paste it in.</p></article>
+  <article class="issue"><h3>3 · Ban them all</h3><pre class="code"><code>Those habits are banned, all of them, in everything you write for me from here on.</code></pre><p>Three you will see go straight away: "Additionally" at the start of a sentence, "it's not just X, it's Y", and three adjectives in a row.</p></article>
+  <article class="issue"><h3>4 · Pack it into a skill</h3><p>A new chat forgets those rules. So in the same window, type a slash, pick skill creator (Anthropic's public skill-creator skill), and ask:</p><pre class="code"><code>/skill-creator Turn everything we just found into a humanizer skill.</code></pre><p>From then on, put <code>/humanizer</code> in front of any draft. Whether skill creator is in your Claude depends on the app and plan you use; it is in Anthropic's public skills repo.</p><ul>
+    <li><a href="https://github.com/anthropics/skills/tree/main/skills/skill-creator" target="_blank" rel="noopener">github.com/anthropics/skills: skill-creator</a></li>
+  </ul></article>
+</section>
+<div class="fig" id="sources"><h2 class="kick">Fig. 03 ·</h2><h2 class="disp">Sources<span class="dot">.</span></h2></div>
+<section class="issues">
+  <article class="issue"><h3>Read at the source</h3><ul>
+    <li><a href="https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing" target="_blank" rel="noopener">Wikipedia: Signs of AI writing</a> (an advice page from WikiProject AI Cleanup)</li>
+    <li><a href="https://github.com/blader/humanizer" target="_blank" rel="noopener">blader/humanizer README</a> (install lines and usage, read 2026-12-18)</li>
+    <li><a href="https://github.com/anthropics/skills" target="_blank" rel="noopener">anthropics/skills</a> (skill-creator)</li>
+  </ul><p>The to-do-app paragraph in the video and its rewrite are our own illustration, not the skill's output. Adapted from @sanji.chien's reel. Not affiliated with Anthropic, Wikipedia or the humanizer's author.</p></article>
+</section>
+</div>
