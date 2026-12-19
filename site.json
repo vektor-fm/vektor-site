@@ -743,6 +743,16 @@
       "lastmod": "2026-12-18",
       "built": true,
       "unlock": "e58acb4534"
+    },
+    {
+      "number": "124",
+      "title_short": "Agency Agents: 283 specialist agents for Claude Code, installed once and called by name",
+      "section": "AI Tools",
+      "date": "12-2026",
+      "keyword": "AGENCY",
+      "lastmod": "2026-12-19",
+      "built": true,
+      "unlock": "b6821db2ff"
     }
   ],
   "teardowns": [

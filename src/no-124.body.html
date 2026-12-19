@@ -1,0 +1,30 @@
+<div id="no124-page">
+<section class="hero">
+  <div class="kick eye">The AGENCY page · the repo and the install</div>
+  <h1 class="disp">A whole team of specialist agents in Claude Code<span class="dot">.</span></h1>
+  <p class="sub">Agency Agents is one free, MIT-licensed repo of 283 specialist agents, each its own file with its own job and personality. You install them into Claude Code once, then call each one by name. The install line and the example prompt are from the repo's README, read on 2026-12-16; we did not record a run of our own. The repo is free; Claude Code usage is paid.</p>
+  <div class="actions"><a class="btn primary" data-goatcounter-click="no124-jump-install" href="#install">Install it</a><a class="btn" data-goatcounter-click="no124-jump-agents" href="#agents">The departments</a></div>
+</section>
+<div class="fig"><h2 class="kick" id="install">Fig. 01 ·</h2><h2 class="disp">The repo: msitarzewski/agency-agents<span class="dot">.</span></h2><p class="sub">"A complete AI agency at your fingertips." 283 agent files across 18 department folders and 176,440 stars, both as counted on GitHub on 2026-12-16. MIT licence.</p></div>
+<section class="issues">
+  <article class="issue"><h3>1 · Get the repo</h3><pre class="code"><code>git clone https://github.com/msitarzewski/agency-agents.git
+cd agency-agents</code></pre><ul>
+    <li><a href="https://github.com/msitarzewski/agency-agents" target="_blank" rel="noopener">github.com/msitarzewski/agency-agents</a></li>
+  </ul></article>
+  <article class="issue"><h3>2 · Install it into Claude Code</h3><p>The README's Claude Code route, run once from inside the repo:</p><pre class="code"><code>./scripts/install.sh --tool claude-code</code></pre><p>It copies the agents into <code>~/.claude/agents</code> and prints how many it installed. Want only one department? The README's manual route copies a single folder:</p><pre class="code"><code>cp engineering/*.md ~/.claude/agents/</code></pre></article>
+  <article class="issue"><h3>3 · Call an agent by name</h3><p>The README's own example:</p><pre class="code"><code>Hey Claude, activate Frontend Developer mode and help me build a React component</code></pre><p>Swap in any agent's name, for example the Outbound Strategist from the video for a cold email. The email, proposal and page in the video are our examples, not a recorded run.</p></article>
+</section>
+<div class="fig" id="agents"><h2 class="kick">Fig. 02 ·</h2><h2 class="disp">The departments from the video<span class="dot">.</span></h2><p class="sub">Folder counts from the repo's git tree, 2026-12-16.</p></div>
+<section class="issues">
+  <article class="issue"><h3>Sales · 9 agents</h3><p>Including the Outbound Strategist ("Turns buying signals into booked meetings before the competition even notices."), the Discovery Coach and the Proposal Strategist.</p></article>
+  <article class="issue"><h3>Engineering · 66 agents</h3><p>Including the Frontend Developer, the README's own example above.</p></article>
+  <article class="issue"><h3>Marketing 37 · Design 10 · Support 6 · Finance 5</h3><p>Marketing for your socials, design, support, and finance, each its own folder of agents.</p></article>
+  <article class="issue"><h3>The Agents Orchestrator</h3><p>In <code>specialized/agents-orchestrator.md</code>: "The conductor who runs the entire dev pipeline from spec to ship." Its file sets the rule from the video: "Each implementation task must pass QA before proceeding." It runs the build pipeline (PM, architecture, a Dev and QA loop, integration), not a whole business on its own.</p></article>
+</section>
+<div class="fig" id="sources"><h2 class="kick">Fig. 03 ·</h2><h2 class="disp">Sources<span class="dot">.</span></h2></div>
+<section class="issues">
+  <article class="issue"><h3>Read at the source</h3><ul>
+    <li><a href="https://github.com/msitarzewski/agency-agents" target="_blank" rel="noopener">msitarzewski/agency-agents on GitHub</a> (README install lines and example, agent files, read 2026-12-16)</li>
+  </ul><p>Adapted from @nick_saraev's reel. Not affiliated with Anthropic or the repo's author.</p></article>
+</section>
+</div>
