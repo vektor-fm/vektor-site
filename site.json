@@ -753,6 +753,26 @@
       "lastmod": "2026-12-19",
       "built": true,
       "unlock": "b6821db2ff"
+    },
+    {
+      "number": "126",
+      "title_short": "Make AI fix one thing, not everything: the fence sentence, plan mode, Minimal Diff, Scope Guard and a Claude Code deny rule",
+      "section": "AI Tools",
+      "date": "12-2026",
+      "keyword": "ANNOYING",
+      "lastmod": "2026-12-20",
+      "built": true,
+      "unlock": "12478b7ead"
+    },
+    {
+      "number": "128",
+      "title_short": "Claude threatens to make a user count backwards from a billion: the whole chat, plus the setting that made it sarcastic",
+      "section": "The Frontier",
+      "date": "12-2026",
+      "keyword": "BILLION",
+      "lastmod": "2026-12-20",
+      "built": true,
+      "unlock": "c5e46f6724"
     }
   ],
   "teardowns": [

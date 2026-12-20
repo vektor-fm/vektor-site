@@ -1,0 +1,48 @@
+<div id="no126-page">
+<section class="hero">
+  <div class="kick eye">The ANNOYING page · the prompts and the setup</div>
+  <h1 class="disp">Make AI fix one thing, not everything<span class="dot">.</span></h1>
+  <p class="sub">The five ways from the video, in order, from one sentence in your prompt up to a rule it can't get past. The two prompts are ours, written from the video; every repo and doc link below was read on 2026-12-16. Nothing here is a promise of results: none of the skills was measured by us.</p>
+  <div class="actions"><a class="btn primary" data-goatcounter-click="no126-jump-fence" href="#fence">Start with the prompt</a><a class="btn" data-goatcounter-click="no126-jump-deny" href="#deny">Jump to the hard rule</a></div>
+</section>
+<div class="fig"><h2 class="kick" id="fence">Fig. 01 ·</h2><h2 class="disp">A fence in the prompt<span class="dot">.</span></h2><p class="sub">Say what it may change and what it must leave alone, before it starts.</p></div>
+<section class="issues">
+  <article class="issue"><h3>1 · The fence sentence</h3><p>The sentence from the video:</p><pre class="code"><code>Only change the checkout button and leave everything else alone.</code></pre><p>The same shape for any fix:</p><pre class="code"><code>Only change [the one thing]. Leave everything else alone.</code></pre><p>Why it matters: a paper tested this on Claude Code. With the prompt's statement of the allowed scope stripped out, out-of-scope actions went from 0.0% to 17.1% of runs on paired benign tasks (a benchmark rate, not a rate from real projects).</p><ul>
+    <li><a href="https://arxiv.org/abs/2605.18583" target="_blank" rel="noopener">Overeager Coding Agents: Measuring Out-of-Scope Actions on Benign Tasks</a> (arXiv 2605.18583, Qu et al., submitted 2026-05-18)</li>
+  </ul></article>
+  <article class="issue"><h3>2 · See the changes first</h3><p>Ask it to show you the changes before it touches a file, so you say yes or no first:</p><pre class="code"><code>Before you edit any file, show me exactly what you plan to change and wait for my yes.</code></pre><p>In Claude Code this is plan mode: press Shift+Tab, put <code>/plan</code> in front of a prompt, or start it with:</p><pre class="code"><code>claude --permission-mode plan</code></pre><p>The docs' own caveat: edits through Claude's file tools are usually blocked until you approve the edit or the plan, but a shell command that runs during planning can change your files.</p><ul>
+    <li><a href="https://code.claude.com/docs/en/permission-modes" target="_blank" rel="noopener">Claude Code docs: permission modes (plan mode)</a></li>
+  </ul></article>
+</section>
+<div class="fig"><h2 class="kick" id="skills">Fig. 02 ·</h2><h2 class="disp">Two skills for coding agents<span class="dot">.</span></h2><p class="sub">The next three are for coding agents like Claude Code. A skill is a folder with a SKILL.md; in Claude Code, put the folder in your project's <code>.claude/skills/</code> folder.</p></div>
+<section class="issues">
+  <article class="issue"><h3>3 · Minimal Diff</h3><p>Makes the smallest change that works, then checks nothing unrelated moved. Its rule: "Touch nothing else - no reformatting, renaming, import reordering, or unrelated fixes." The skill is at <code>skills/engineering/minimal-diff/SKILL.md</code> in the repo. MIT licence.</p><ul>
+    <li><a href="https://github.com/vichudo/skills" target="_blank" rel="noopener">github.com/vichudo/skills</a> (minimal-diff)</li>
+  </ul></article>
+  <article class="issue"><h3>4 · Scope Guard</h3><p>A skill where you list which files it can edit and which are off limits. The skill is at <code>skills/scope-guard/SKILL.md</code> in the repo. MIT licence.</p><ul>
+    <li><a href="https://github.com/OrionArchitekton/orion-skills" target="_blank" rel="noopener">github.com/OrionArchitekton/orion-skills</a> (scope-guard)</li>
+  </ul></article>
+</section>
+<div class="fig" id="deny"><h2 class="kick">Fig. 03 ·</h2><h2 class="disp">The hard rule<span class="dot">.</span></h2><p class="sub">A skill asks. A deny rule refuses.</p></div>
+<section class="issues">
+  <article class="issue"><h3>5a · One deny line in your settings</h3><p>The line from the video, in <code>.claude/settings.json</code>:</p><pre class="code"><code>{
+  "permissions": {
+    "deny": ["Edit(package.json)"]
+  }
+}</code></pre><p>Put your own off-limits files in the list. The docs' own examples are path rules like <code>Edit(/docs/**)</code> and <code>Read(./.env)</code>. Rules are checked deny first, then ask, then allow, and an allow rule can't carve an exception out of a deny rule. Edit deny rules apply to all of Claude Code's built-in tools that edit files. The docs' caveat: in Bash, some commands can still read or change a denied file.</p><ul>
+    <li><a href="https://code.claude.com/docs/en/permissions" target="_blank" rel="noopener">Claude Code docs: permissions</a></li>
+  </ul></article>
+  <article class="issue"><h3>5b · A plugin that flags drift</h3><p>Flags any edit outside what you asked for. It warns, it does not block: its README says "Warnings only; no tool is blocked." That is why the deny line above is the lock. Install it as its README says; the plugin is the <code>scope-guard</code> folder. Apache-2.0 licence.</p><ul>
+    <li><a href="https://github.com/YeonwooSung/my-claude-code-mods" target="_blank" rel="noopener">github.com/YeonwooSung/my-claude-code-mods</a> (scope-guard)</li>
+  </ul></article>
+</section>
+<div class="fig" id="sources"><h2 class="kick">Fig. 04 ·</h2><h2 class="disp">Sources<span class="dot">.</span></h2></div>
+<section class="issues">
+  <article class="issue"><h3>Read at the source</h3><ul>
+    <li><a href="https://arxiv.org/abs/2605.18583" target="_blank" rel="noopener">arXiv 2605.18583</a> (the abstract: 0.0% to 17.1% on Claude Code, paired benign scenarios)</li>
+    <li><a href="https://code.claude.com/docs/en/permissions" target="_blank" rel="noopener">Claude Code: permissions</a> and <a href="https://code.claude.com/docs/en/permission-modes" target="_blank" rel="noopener">permission modes</a></li>
+    <li><a href="https://github.com/vichudo/skills" target="_blank" rel="noopener">vichudo/skills</a>, <a href="https://github.com/OrionArchitekton/orion-skills" target="_blank" rel="noopener">OrionArchitekton/orion-skills</a>, <a href="https://github.com/YeonwooSung/my-claude-code-mods" target="_blank" rel="noopener">YeonwooSung/my-claude-code-mods</a></li>
+    <li><a href="https://learnaiwithmariah.com/guides/make-ai-fix-one-thing/" target="_blank" rel="noopener">The source creator's own guide to the five fixes</a></li>
+  </ul><p>The shop page in the video and its two-line fix are our own demo, a stand-in, not a recorded Claude Code run. Adapted from @itsmariahbrunner's reel. Not affiliated with Anthropic or the authors of the repos above.</p></article>
+</section>
+</div>
