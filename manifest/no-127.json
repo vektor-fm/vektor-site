@@ -1,0 +1,21 @@
+{
+  "number": "127",
+  "title": "vektor /// no. 127 · The BAYES page: the worked example, one email scored clue by clue",
+  "description": "The worked example from the video: Bayes' theorem in odds form, a 50/50 prior, the word free (x3) and the word winner (x5) taking one email to 94% spam, the falling clue, and how Bletchley Park's Banburismus used the same idea.",
+  "og_title": "The BAYES page · vektor /// no. 127",
+  "og_description": "Start with a guess, let each clue move it. The worked example from the video: one email, two words, 50% to 75% to 94% spam.",
+  "og_image": "https://vektor-fm.github.io/vektor-site/og/vektor-og.png",
+  "og_alt": "Vektor · the BAYES page",
+  "og_url": "https://vektor-fm.github.io/vektor-site/no-127.html",
+  "canonical": "https://vektor-fm.github.io/vektor-site/no-127.html",
+  "tw_title": "The BAYES page · vektor /// no. 127",
+  "tw_description": "Start with a guess, let each clue move it. The worked example from the video: one email, two words, 50% to 75% to 94% spam.",
+  "tw_image": "https://vektor-fm.github.io/vektor-site/og/vektor-og.png",
+  "marker": "The BAYES page · the worked example",
+  "sticky_text": "Follow <b>@vektor.fm</b> → a new keyword every week",
+  "backref_html": "A new keyword drops every week: <b>catch it first on the reel</b>, follow @vektor.fm. <a href=\"./index.html\">Back to the index</a>",
+  "footer_meta": "/// no. 127 / bayes / 12-2026 · read at the source",
+  "copy_event": null,
+  "subscribe_track": false,
+  "slug": "no127"
+}

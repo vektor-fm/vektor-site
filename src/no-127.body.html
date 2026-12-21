@@ -1,0 +1,41 @@
+<div id="no127-page">
+<section class="hero">
+  <div class="kick eye">The BAYES page · the worked example</div>
+  <h1 class="disp">Start with a guess, let the data move it<span class="dot">.</span></h1>
+  <p class="sub">The same maths that helped crack secret codes in World War II sorts spam today. Below is the worked example from the video, one email scored clue by clue from 50% to 94% spam, and how Bletchley Park used the same idea.</p>
+  <div class="actions"><a class="btn primary" data-goatcounter-click="no127-jump-example" href="#example">The worked example</a><a class="btn" data-goatcounter-click="no127-jump-bletchley" href="#bletchley">Jump to Bletchley Park</a></div>
+</section>
+<div class="fig"><h2 class="kick" id="rule">Fig. 01 ·</h2><h2 class="disp">The one rule<span class="dot">.</span></h2><p class="sub">Bayes' theorem in odds form: the easiest way to do it in your head.</p></div>
+<section class="issues">
+  <article class="issue"><h3>1 · Prior, clue, posterior</h3><p>You start with a guess, the prior. A clue lands. Ask how much likelier that clue is when your guess is right than when it is wrong: that ratio is the clue's weight. Multiply your odds by it, and the result is the posterior, which becomes the prior for the next clue.</p><pre class="code"><code>new odds = old odds × P(clue | guess right) / P(clue | guess wrong)</code></pre><p>A weight above 1 moves your belief up; a weight below 1 moves it down. To turn odds back into a probability: p = odds / (1 + odds).</p></article>
+</section>
+<div class="fig" id="example"><h2 class="kick">Fig. 02 ·</h2><h2 class="disp">One email, scored word by word<span class="dot">.</span></h2><p class="sub">An example: the email and its two word likelihoods are made up for illustration, they are not from any real filter. The maths is real.</p></div>
+<section class="issues">
+  <article class="issue"><h3>2 · The email</h3><pre class="code"><code>From: Prize Team
+FREE GIFT FOR TODAY'S WINNER</code></pre><p>The filter has no idea yet, so it starts at 50/50: prior 0.50, odds 1 : 1.</p></article>
+  <article class="issue"><h3>3 · Clue one: "free" (×3)</h3><p>Say "free" shows up in 30% of spam and in 10% of real mail. That clue is three times likelier if the email is spam.</p><pre class="code"><code>odds   1 : 1  × (0.30 / 0.10) = 3 : 1
+check  (0.50 × 0.30) / (0.50 × 0.30 + 0.50 × 0.10) = 0.15 / 0.20 = 0.75</code></pre><p>75% spam.</p></article>
+  <article class="issue"><h3>4 · Clue two: "winner" (×5)</h3><p>Say "winner" shows up in 20% of spam and in 4% of real mail: five times as common in spam. The 75% is now the prior.</p><pre class="code"><code>odds   3 : 1  × (0.20 / 0.04) = 15 : 1
+check  (0.75 × 0.20) / (0.75 × 0.20 + 0.25 × 0.04) = 0.150 / 0.160 = 0.9375</code></pre><p>About 94% spam: into the spam folder. The whole example in one line: 1 : 1 × 3 × 5 = 15 : 1 = 15/16.</p></article>
+  <article class="issue"><h3>5 · A clue that pushes the other way</h3><p>Belief can drop too. Say the email also said "meeting", which shows up in 2% of spam and in 10% of real mail: a weight of 1/5.</p><pre class="code"><code>odds   15 : 1  × (0.02 / 0.10) = 3 : 1
+p      3 / (1 + 3) = 0.75</code></pre><p>Back to 75%. Each clue moves the belief by its own weight, up or down, and the order of the clues does not change the end result.</p></article>
+</section>
+<div class="fig" id="bletchley"><h2 class="kick">Fig. 03 ·</h2><h2 class="disp">The same idea at Bletchley Park<span class="dot">.</span></h2><p class="sub">As Wikipedia's Banburismus article describes it.</p></div>
+<section class="issues">
+  <article class="issue"><h3>6 · Light through two punched cards</h3><p>The naval Enigma key was the same for all messages on a particular day (or pair of days). Messages were punched onto thin cards about 250 mm high, a hole at the top of a column standing for A and one at the bottom for Z. Two message cards were laid on top of each other on a light box, and where the light shone through, there was a repeat: a clue.</p><p>Scoring those clues cut down the Bombe runs needed for the day, from the 336 possible wheel orders. The process gave rise to Turing's ban, a measure of the weight of evidence in favour of a hypothesis, and it is frequently described as an example of Bayesian inference (one philosopher, Donald Gillies, argues it is Popperian instead). Banburismus narrowed the search; it did not break Enigma on its own.</p><ul>
+    <li><a href="https://en.wikipedia.org/wiki/Banburismus" target="_blank" rel="noopener">Wikipedia: Banburismus</a></li>
+    <li><a href="https://en.wikipedia.org/wiki/Bletchley_Park" target="_blank" rel="noopener">Wikipedia: Bletchley Park</a></li>
+  </ul></article>
+  <article class="issue"><h3>7 · And in your inbox</h3><p>Bayesian spam filters correlate the use of tokens (typically words) with spam and with legitimate mail, the way the example above does. Bayesian algorithms were used for email filtering as early as 1996, and many modern mail clients implement Bayesian spam filtering; SpamAssassin uses Bayesian techniques and Mozilla Thunderbird has a native Bayes filter. Real filters combine many words, not two.</p><ul>
+    <li><a href="https://en.wikipedia.org/wiki/Naive_Bayes_spam_filtering" target="_blank" rel="noopener">Wikipedia: Naive Bayes spam filtering</a></li>
+  </ul></article>
+</section>
+<div class="fig" id="sources"><h2 class="kick">Fig. 04 ·</h2><h2 class="disp">Sources<span class="dot">.</span></h2></div>
+<section class="issues">
+  <article class="issue"><h3>Read at the source</h3><ul>
+    <li><a href="https://en.wikipedia.org/wiki/Banburismus" target="_blank" rel="noopener">Wikipedia: Banburismus</a> (read 2026-12-16)</li>
+    <li><a href="https://en.wikipedia.org/wiki/Naive_Bayes_spam_filtering" target="_blank" rel="noopener">Wikipedia: Naive Bayes spam filtering</a> (read 2026-12-16)</li>
+    <li><a href="https://en.wikipedia.org/wiki/Bletchley_Park" target="_blank" rel="noopener">Wikipedia: Bletchley Park</a></li>
+  </ul><p>The word likelihoods (30% / 10%, 20% / 4%, 2% / 10%) are our illustration, not measured from any filter. Adapted from @chrispathway's reel. Footage and photos in the video: Enigma footage by Z22 (CC BY-SA 4.0); naval Enigma M897 photo by Vintage Fan 5678 (CC BY-SA 4.0); Enigma rotors photo by Vintage Fan 5678 (CC BY 4.0); Banbury sheet photo by TedColes (CC BY-SA 4.0), all via Wikimedia Commons; Alan Turing, 1951, Elliott &amp; Fry (public domain).</p></article>
+</section>
+</div>
