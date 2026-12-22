@@ -1,0 +1,21 @@
+{
+  "number": "134",
+  "title": "vektor /// no. 134 · The GEOMETRY page: your barber's constrained optimization problem, on one page",
+  "description": "The maths in a barber's hairline: the objective and the two constraints, the mirror from (x, y) to (-x, y) across the y-axis, why the lowest straight line is set by the one spot with the least hair, why one millimeter too deep moves the whole line, and the free LibreTexts chapter on optimization.",
+  "og_title": "The GEOMETRY page · vektor /// no. 134",
+  "og_description": "One millimeter too deep in one spot, and your whole hairline has to move back. The barber's constrained optimization problem on one page, plus the free textbook chapter.",
+  "og_image": "https://vektor-fm.github.io/vektor-site/og/vektor-og.png",
+  "og_alt": "Vektor · the GEOMETRY page",
+  "og_url": "https://vektor-fm.github.io/vektor-site/no-134.html",
+  "canonical": "https://vektor-fm.github.io/vektor-site/no-134.html",
+  "tw_title": "The GEOMETRY page · vektor /// no. 134",
+  "tw_description": "One millimeter too deep in one spot, and your whole hairline has to move back. The barber's constrained optimization problem on one page, plus the free textbook chapter.",
+  "tw_image": "https://vektor-fm.github.io/vektor-site/og/vektor-og.png",
+  "marker": "The GEOMETRY page · the hairline breakdown",
+  "sticky_text": "Follow <b>@vektor.fm</b> → the maths hiding in everyday things",
+  "backref_html": "A new keyword drops every week: <b>catch it first on the reel</b>, follow @vektor.fm. <a href=\"./index.html\">Back to the index</a>",
+  "footer_meta": "/// no. 134 / geometry / 12-2026 · read at the source",
+  "copy_event": null,
+  "subscribe_track": false,
+  "slug": "no134"
+}

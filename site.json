@@ -823,6 +823,26 @@
       "lastmod": "2026-12-22",
       "built": true,
       "unlock": "87f47dd683"
+    },
+    {
+      "number": "133",
+      "title_short": "The free script that tells every data broker to delete you",
+      "section": "AI Tools",
+      "date": "12-2026",
+      "keyword": "BROKERS",
+      "lastmod": "2026-12-22",
+      "built": true,
+      "unlock": "6acdfb6d01"
+    },
+    {
+      "number": "134",
+      "title_short": "The barber's constrained optimization problem: the hairline breakdown and the free textbook chapter",
+      "section": "Maths for life",
+      "date": "12-2026",
+      "keyword": "GEOMETRY",
+      "lastmod": "2026-12-22",
+      "built": true,
+      "unlock": "805beac593"
     }
   ],
   "teardowns": [

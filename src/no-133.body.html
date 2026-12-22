@@ -1,0 +1,40 @@
+<div id="no133-page">
+<section class="hero">
+  <div class="kick eye">The BROKERS page · the repo and the setup</div>
+  <h1 class="disp">This free script tells every data broker to delete you<span class="dot">.</span></h1>
+  <p class="sub">Data brokers sell your name, your address and your phone number to anyone who'll pay. One free, open-source Python script pulls the official lists of registered brokers and sends each one a legal deletion and opt-out letter that quotes the privacy law where you live, from your own email. Below: the repo, a setup that sends nothing until you press the button, how many brokers it covers where you live, and why you rerun it. Everything here is as the repo's own README and coverage table state it (read 2026-12-22).</p>
+  <div class="actions"><a class="btn primary" data-goatcounter-click="no133-jump-repo" href="#repo">The repo</a><a class="btn" data-goatcounter-click="no133-jump-setup" href="#setup">Jump to the setup</a></div>
+</section>
+<div class="fig"><h2 class="kick" id="repo">Fig. 01 ·</h2><h2 class="disp">The repo<span class="dot">.</span></h2><p class="sub">MIT, free to use. One Python file, Python 3.8+, no dependencies.</p></div>
+<section class="issues">
+  <article class="issue"><h3>1 · f*ck_data_brokers</h3><p>"A free, open-source Python script that sends opt-out and deletion requests to data brokers on your behalf." It gets the list of registered data brokers from the state registries (California Privacy Protection Agency, Oregon Division of Financial Regulation, Texas Secretary of State), writes each one a letter that cites the law for your location (CCPA, GDPR Art. 17, 19 and 21, UK GDPR, PIPEDA, Quebec Law 25, LGPD and others), and sends it from your own mailbox. It also ships an MCP server, so an AI agent can drive it.</p><ul>
+    <li><a href="https://github.com/gary23w/f-ck_data_brokers" target="_blank" rel="noopener">github.com/gary23w/f-ck_data_brokers</a></li>
+  </ul></article>
+</section>
+<div class="fig" id="setup"><h2 class="kick">Fig. 02 ·</h2><h2 class="disp">The setup<span class="dot">.</span></h2><p class="sub">Preview first: nothing leaves your mailbox until you press send.</p></div>
+<section class="issues">
+  <article class="issue"><h3>2 · Install</h3><p>Install it from pip, or download the one file from the repo:</p><pre class="code"><code>pip install fuck-data-brokers</code></pre></article>
+  <article class="issue"><h3>3 · Preview every letter</h3><p>Run it once in preview mode and read what it would send. Nothing goes out.</p><pre class="code"><code>python fuck_data_brokers.py optout-all --preview</code></pre></article>
+  <article class="issue"><h3>4 · Send</h3><p>Two ways. The <code>send.html</code> page opens each letter in your own mail client, one click per broker. Or let the tool send them over your own mailbox (SMTP, Gmail, iCloud, Proton Bridge, Microsoft Graph or the Gmail API). Either way the letters carry your name and email, because they have to: that is who the broker must delete.</p></article>
+  <article class="issue"><h3>5 · Rerun it</h3><p>The README says it plainly: next month they collect you again. Put it on a schedule; the tool's <code>auto</code> command does the whole run, and the README suggests weekly. Monthly is the looser of the two.</p><pre class="code"><code>python fuck_data_brokers.py auto</code></pre></article>
+</section>
+<div class="fig" id="coverage"><h2 class="kick">Fig. 03 ·</h2><h2 class="disp">What it covers where you live<span class="dot">.</span></h2><p class="sub">From the repo's coverage table (email routes + web forms; upper bounds, counts overlap).</p></div>
+<section class="issues">
+  <article class="issue"><h3>6 · By location</h3><ul>
+    <li>California: 617 email routes + 29 web forms</li>
+    <li>Texas: 428 + 25 · Oregon: 380 + 26</li>
+    <li>Another US state: 7 + 14</li>
+    <li>United Kingdom: 47 + 8 · France: 25 + 6 · Germany: 21 + 6 · Switzerland: 10 + 3</li>
+    <li>EU without a country: 0 + 1</li>
+  </ul><p>So "over six hundred" holds for someone in California; elsewhere the list is much shorter.</p></article>
+  <article class="issue"><h3>7 · What it can't promise</h3><p>A letter tells a broker to delete you; it cannot make them. The repo logs each one as "opted out, deletion unconfirmed". "Some will not act on an email. They want you on their web form, behind a CAPTCHA": those you fill in by hand.</p></article>
+</section>
+<div class="fig" id="sources"><h2 class="kick">Fig. 04 ·</h2><h2 class="disp">The sources<span class="dot">.</span></h2></div>
+<section class="issues">
+  <article class="issue"><h3>Read at the source, 2026-12-22</h3><ul>
+    <li><a href="https://github.com/gary23w/f-ck_data_brokers" target="_blank" rel="noopener">f*ck_data_brokers README</a> (MIT)</li>
+    <li><a href="https://github.com/gary23w/f-ck_data_brokers/blob/main/docs/batch-coverage.md" target="_blank" rel="noopener">The repo's coverage table</a></li>
+    <li><a href="https://cppa.ca.gov/data_broker_registry/" target="_blank" rel="noopener">California Data Broker Registry</a></li>
+  </ul><p>Adapted from @marc.kaz's reel. Not affiliated with the repo's author or any regulator. Not legal advice.</p></article>
+</section>
+</div>

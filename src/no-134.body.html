@@ -1,0 +1,32 @@
+<div id="no134-page">
+<section class="hero">
+  <div class="kick eye">The GEOMETRY page · the hairline breakdown</div>
+  <h1 class="disp">Your barber's constrained optimization problem<span class="dot">.</span></h1>
+  <p class="sub">A straight hairline is a maths problem with one goal and two rules. The comb guide fixes a point (x, y) at one temple, the mirror across the y-axis carries it to (-x, y) on the other side, and the lowest straight line with hair all the way across is set by the one spot with the least hair. Below: the problem written out, the worked example, why one millimeter moves everything, and the free textbook chapter.</p>
+  <div class="actions"><a class="btn primary" data-goatcounter-click="no134-jump-problem" href="#problem">The problem, written out</a><a class="btn" data-goatcounter-click="no134-jump-chapter" href="#sources">The free chapter</a></div>
+</section>
+<div class="fig"><h2 class="kick" id="problem">Fig. 01 ·</h2><h2 class="disp">One goal, two rules<span class="dot">.</span></h2><p class="sub">The function you optimize is the objective; the conditions it must satisfy are the constraints.</p></div>
+<section class="issues">
+  <article class="issue"><h3>1 · The problem</h3><pre class="code"><code>objective     the hairline as low as possible
+constraint 1  one straight line, hair all the way across
+constraint 2  hair only comes off, never goes back</code></pre><p>Constraint 2 is what makes it hard: every cut is final, so a mistake can only be fixed by cutting more.</p></article>
+  <article class="issue"><h3>2 · The mirror</h3><p>The comb guide gives the barber a point at one temple, call it (x, y): x across, y up. Reflecting across the y-axis, the vertical line straight down the middle of the forehead, keeps the height and flips the side, so the matching point on the other temple is (-x, y). Same y, so both temples sit dead level. On a real head the line also has to wrap round a curved surface; seen from the front, the y-axis is the head's centre plane.</p></article>
+</section>
+<div class="fig" id="example"><h2 class="kick">Fig. 02 ·</h2><h2 class="disp">The lowest spot sets the line<span class="dot">.</span></h2><p class="sub">An illustrative example from the source reel, not a measurement of a real head.</p></div>
+<section class="issues">
+  <article class="issue"><h3>3 · The worked example</h3><pre class="code"><code>spot          1    2    3    4    5
+hair (mm)    13   15   11   14   16
+
+lowest straight line with hair all the way across
+  = min(13, 15, 11, 14, 16) = 11 mm</code></pre><p>Any straight line lower than 11 would leave spot 3 bare. So 11 is the limit: the one spot with the least hair decides the whole line.</p></article>
+  <article class="issue"><h3>4 · One millimeter too deep</h3><pre class="code"><code>spot 3 cut 1 mm too deep:   11 -> 10 mm
+new limit = min(13, 15, 10, 14, 16) = 10 mm</code></pre><p>The new low is the new limit, and because the line has to stay straight, every other spot moves back to match it. That is why one slip in one tiny spot can cost the whole hairline.</p></article>
+</section>
+<div class="fig" id="sources"><h2 class="kick">Fig. 03 ·</h2><h2 class="disp">The free chapter and the sources<span class="dot">.</span></h2></div>
+<section class="issues">
+  <article class="issue"><h3>Applied Finite Mathematics, section 3.1</h3><p>"The function we are trying to optimize is called an objective function, and the conditions that must be satisfied are called constraints." Rupinder Sekhon and Roberta Bloom, <i>Applied Finite Mathematics</i>, LibreTexts, section 3.1 "Maximization Applications". Free to read, licensed CC BY 4.0.</p><ul>
+    <li><a href="https://math.libretexts.org/Bookshelves/Applied_Mathematics/Applied_Finite_Mathematics_(Sekhon_and_Bloom)/03:_Linear_Programming_-_A_Geometric_Approach/3.01:_Maximization_Applications" target="_blank" rel="noopener">LibreTexts, 3.1 Maximization Applications</a></li>
+    <li><a href="https://proofwiki.org/wiki/Equations_defining_Plane_Reflection_in_Y-axis" target="_blank" rel="noopener">ProofWiki, reflection in the y-axis</a> ((x, y) maps to (-x, y))</li>
+  </ul><p>Adapted from @gravityassistus's reel (barber footage @shawncutz313).</p></article>
+</section>
+</div>
