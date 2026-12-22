@@ -1,0 +1,45 @@
+<div id="no129-page">
+<section class="hero">
+  <div class="kick eye">The SHORTCUT page · Riemann, October, 2035</div>
+  <h1 class="disp">P = NP, the three sources behind the video<span class="dot">.</span></h1>
+  <p class="sub">If P = NP ever got proven, it would be the best and worst thing to happen to humanity. Nobody has proven it. Below is where the Claude-assisted Riemann proof stands, what OpenAI and Anthropic claimed in October, and the 2035 deadline for quantum-proof encryption, each as its source states it.</p>
+  <div class="actions"><a class="btn primary" data-goatcounter-click="no129-jump-riemann" href="#riemann">The Riemann proof check</a><a class="btn" data-goatcounter-click="no129-jump-2035" href="#deadline">Jump to 2035</a></div>
+</section>
+<div class="fig"><h2 class="kick" id="riemann">Fig. 01 ·</h2><h2 class="disp">The Riemann proof check<span class="dot">.</span></h2><p class="sub">Checked by a computer, not yet accepted by mathematicians.</p></div>
+<section class="issues">
+  <article class="issue"><h3>1 · What was announced</h3><p>On November 20, Levent Alpöge (Anthropic technical staff) announced a proof built with "an unreleased model of Claude". The Batch reports that the proof covers the Generalized Riemann Hypothesis, that it "passed a check" by the Lean proof assistant and its Mathlib library, and that it "isn't yet in a human-readable form".</p><ul>
+    <li><a href="https://www.deeplearning.ai/the-batch/mathematical-hurdle-falls-to-claude/" target="_blank" rel="noopener">The Batch, "Mathematical hurdle falls to Claude", 2026-12-04</a></li>
+    <li><a href="https://arxiv.org/pdf/2612.08225" target="_blank" rel="noopener">arXiv 2612.08225</a></li>
+  </ul></article>
+  <article class="issue"><h3>2 · Where it stands</h3><p>The Lean FRO and Mathlib certified on 2026-11-21 that the code compiles and states the canonical Riemann Hypothesis. That is a machine check of the proof's formal version. In The Batch's words, "independent researchers continue to test the arguments": the mathematics community has not yet accepted it.</p><ul>
+    <li><a href="https://thenextweb.com/news/lean-mathlib-certify-riemann-hypothesis-proof-alpoge-claude" target="_blank" rel="noopener">The Next Web on the Lean and Mathlib certification</a></li>
+  </ul></article>
+</section>
+<div class="fig" id="october"><h2 class="kick">Fig. 02 ·</h2><h2 class="disp">The October paper<span class="dot">.</span></h2><p class="sub">A faster way through one hard puzzle, claimed, not yet checked. Not a proof of P = NP.</p></div>
+<section class="issues">
+  <article class="issue"><h3>3 · What OpenAI and Anthropic said</h3><p>TechCrunch reported on 2026-10-27 that OpenAI released solutions to three problems, one of them rejecting the Exponential Time Hypothesis (ETH), and that Anthropic released its own refutation hours later. The algorithms run in "sub-exponential" time, "faster than previously thought possible". TechCrunch frames it with "If true": MIT's Ryan Williams is organising the community's check, calling it "something that the whole community needs to work on together".</p><ul>
+    <li><a href="https://techcrunch.com/2026/10/27/frontier-ai-labs-say-their-models-refuted-the-exponential-time-hypothesis-what-does-that-mean/" target="_blank" rel="noopener">TechCrunch, "Frontier AI labs say their models refuted the Exponential Time Hypothesis", 2026-10-27</a></li>
+    <li><a href="https://winbuzzer.com/2026/10/27/openai-claims-ai-generated-algorithm-solves-certain-hard-computing-problems-faster-in-theory-xcxwbn/" target="_blank" rel="noopener">WinBuzzer on OpenAI's claim, 2026-10-27</a></li>
+  </ul></article>
+  <article class="issue"><h3>4 · Why it matters for P vs NP</h3><p>ETH is a stronger bet than P &ne; NP: it says some hard problems need exponential time. Per TechCrunch, a refutation "could open a path toward algorithms that perform in line with P = NP". That is speculation about a direction, not a result: P vs NP is still open.</p></article>
+</section>
+<div class="fig" id="deadline"><h2 class="kick">Fig. 03 ·</h2><h2 class="disp">The 2035 deadline<span class="dot">.</span></h2><p class="sub">The real near-term threat to RSA is quantum computers, and the US has set a date.</p></div>
+<section class="issues">
+  <article class="issue"><h3>5 · What NIST IR 8547 says</h3><p>NIST's transition plan to post-quantum cryptography marks quantum-vulnerable public-key algorithms, RSA included, as deprecated after 2030 and disallowed after 2035, regardless of key size. The final version was published on 2026-10-27, per the coverage below.</p><ul>
+    <li><a href="https://csrc.nist.gov/pubs/ir/8547/final" target="_blank" rel="noopener">NIST IR 8547 (final), csrc.nist.gov</a></li>
+    <li><a href="https://postquantum.com/security-pqc/nist-ir-8547-final/" target="_blank" rel="noopener">PostQuantum.com on the final IR 8547</a></li>
+    <li><a href="https://labs.cloudsecurityalliance.org/research/csa-research-note-nist-ir8547-pqc-transition-20261030-csa-st/" target="_blank" rel="noopener">Cloud Security Alliance research note, 2026-10-30</a></li>
+  </ul></article>
+  <article class="issue"><h3>6 · The arithmetic from the video</h3><p>Multiplying is the fast direction; pulling the primes back out is the slow one. RSA-2048 uses two primes of 1,024 bits each, about 309 digits.</p><pre class="code"><code>61 x 53 = 3233          (instant)
+3233 = ? x ?            (slow: try primes until one divides)</code></pre><ul>
+    <li><a href="https://en.wikipedia.org/wiki/RSA_cryptosystem" target="_blank" rel="noopener">Wikipedia, RSA cryptosystem</a></li>
+  </ul></article>
+</section>
+<div class="fig" id="sources"><h2 class="kick">Fig. 04 ·</h2><h2 class="disp">P vs NP, and the sources<span class="dot">.</span></h2></div>
+<section class="issues">
+  <article class="issue"><h3>The question itself</h3><p>The Clay Mathematics Institute puts it as: "If it is easy to check that a solution to a problem is correct, is it also easy to solve the problem?" Stephen Cook and Leonid Levin formulated it independently in 1971. It is one of the seven Millennium Prize Problems, "with $1 million allocated to the solution of each problem".</p><ul>
+    <li><a href="https://www.claymath.org/millennium/p-vs-np/" target="_blank" rel="noopener">claymath.org, P vs NP</a> and <a href="https://www.claymath.org/millennium-problems/" target="_blank" rel="noopener">the Millennium Prize Problems</a></li>
+    <li><a href="https://en.wikipedia.org/wiki/Dijkstra%27s_algorithm" target="_blank" rel="noopener">Wikipedia, Dijkstra's algorithm</a> (conceived in 1956, "widely used in point-to-point routing for maps and navigation software")</li>
+  </ul><p>Adapted from @connordavis.ai's reel. Dijkstra photo in the video: Hamilton Richards, CC BY-SA 3.0, via Wikimedia Commons. Not affiliated with Anthropic, OpenAI, NIST or the Clay Mathematics Institute.</p></article>
+</section>
+</div>

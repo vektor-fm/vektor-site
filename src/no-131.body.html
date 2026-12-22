@@ -1,0 +1,44 @@
+<div id="no131-page">
+<section class="hero">
+  <div class="kick eye">The BOOKS page · the overhang numbers</div>
+  <h1 class="disp">How far your own books can hang past the edge<span class="dot">.</span></h1>
+  <p class="sub">Four identical 24 cm books: the top one hangs out 12 cm, the next adds 6, then 4, then 3. That is 25 cm, so the whole top book sits a centimeter past the table. Below are the numbers for any number of books, why the reach has no limit, and how to work it out for your own book length.</p>
+  <div class="actions"><a class="btn primary" data-goatcounter-click="no131-jump-table" href="#table">The overhang table</a><a class="btn" data-goatcounter-click="no131-jump-yours" href="#yours">Jump to your own books</a></div>
+</section>
+<div class="fig"><h2 class="kick" id="table">Fig. 01 ·</h2><h2 class="disp">Each book adds less<span class="dot">.</span></h2><p class="sub">Book n, counted from the top, adds 1/(2n) of a book length.</p></div>
+<section class="issues">
+  <article class="issue"><h3>1 · The rule</h3><p>Slide each new book in underneath, then push the whole stack out until its balance point sits right on the table edge. One book balances at its center, so half of it hangs out. With a 24 cm book, book n adds 12/n cm: 12, 6, 4, 3. Added up, that is the harmonic series (1 + 1/2 + 1/3 + ...) times half a book length.</p></article>
+  <article class="issue"><h3>2 · The totals, 24 cm books</h3><pre class="code"><code>books   this book adds   total overhang   in book lengths
+  1        12.00 cm         12.00 cm          0.500
+  2         6.00 cm         18.00 cm          0.750
+  3         4.00 cm         22.00 cm          0.917
+  4         3.00 cm         25.00 cm          1.042
+  5         2.40 cm         27.40 cm          1.142
+  7         1.71 cm         31.11 cm          1.296
+  8         1.50 cm         32.61 cm          1.359
+ 12         1.00 cm         37.24 cm          1.552
+ 16         0.75 cm         40.57 cm          1.690
+ 19         0.63 cm         42.57 cm          1.774</code></pre><p>Four books is the first stack whose top book clears the edge entirely: 25 cm against a 24 cm book, 1 cm past. One more centimeter, 26 cm, and the balance point passes the edge and the stack falls.</p></article>
+</section>
+<div class="fig" id="nolimit"><h2 class="kick">Fig. 02 ·</h2><h2 class="disp">No limit<span class="dot">.</span></h2><p class="sub">Every doubling of the books adds at least a quarter of a book length.</p></div>
+<section class="issues">
+  <article class="issue"><h3>3 · The doubling argument</h3><p>Going from 2 to 4 books adds 12/3 + 12/4 cm; count just 3 cm for each and that is at least 6 cm. From 4 to 8, each of the four new books adds at least 12/8 = 1.5 cm, so at least 6 cm again. From 8 to 16, twice as many pieces at half the length: another 6. With 24 cm books every doubling adds at least 6 cm, so the overhang never stops growing. The real increments are 7.00, 7.61 and 7.95 cm.</p></article>
+  <article class="issue"><h3>4 · Ten kilometers</h3><p>10 km is 1,000,000 cm, and 1,000,000 / 6 = 166,666.7, so 166,667 doublings at 6 cm or more each put the top book over 10 km past the table. That is 4 x 2<sup>166,667</sup> books, a number about 50,173 digits long, against roughly 10<sup>80</sup> atoms in the observable universe. It needs perfect books; four real ones get you the centimeter.</p></article>
+</section>
+<div class="fig" id="yours"><h2 class="kick">Fig. 03 ·</h2><h2 class="disp">Your own books<span class="dot">.</span></h2><p class="sub">Measure one book's length, L, along the direction it will hang out.</p></div>
+<section class="issues">
+  <article class="issue"><h3>5 · Work it out</h3><pre class="code"><code>book n adds        L / (2 x n)
+overhang, n books  L x (1/2 + 1/4 + 1/6 + ... + 1/(2n))
+                   = L x the "in book lengths" column above
+
+four books         L x 25/24   (the top book clears the edge by L/24)
+each doubling      at least L / 4 more</code></pre><p>Example: 30 cm books. Four of them reach 30 x 25/24 = 31.25 cm, so the top book hangs 1.25 cm past the edge. Use identical books, build from the top down (each new book goes underneath), and measure from the table edge.</p></article>
+</section>
+<div class="fig" id="sources"><h2 class="kick">Fig. 04 ·</h2><h2 class="disp">The sources<span class="dot">.</span></h2></div>
+<section class="issues">
+  <article class="issue"><h3>The block-stacking problem</h3><p>For a single-wide stack, the maximum overhang for N blocks is the sum of 1/(2i) for i = 1 to N times the block length, "one half of the corresponding partial sum of the harmonic series", and "because the harmonic series diverges, the maximal overhang tends to infinity as N increases". It is also called the Leaning Tower of Lire (Johnson, 1955).</p><ul>
+    <li><a href="https://en.wikipedia.org/wiki/Block-stacking_problem" target="_blank" rel="noopener">Wikipedia, Block-stacking problem</a></li>
+    <li><a href="https://en.wikipedia.org/wiki/Observable_universe" target="_blank" rel="noopener">Wikipedia, Observable universe</a> ("approximately 10^80 hydrogen atoms")</li>
+  </ul><p>Totals computed from the harmonic sum, 12 x H(n) cm for 24 cm books. Adapted from @gravityassistus's reel.</p></article>
+</section>
+</div>

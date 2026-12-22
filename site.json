@@ -783,6 +783,36 @@
       "lastmod": "2026-12-21",
       "built": true,
       "unlock": "0e343d38fc"
+    },
+    {
+      "number": "129",
+      "title_short": "P = NP: the Riemann proof check, the October paper and the 2035 deadline",
+      "section": "Maths for life",
+      "date": "12-2026",
+      "keyword": "SHORTCUT",
+      "lastmod": "2026-12-21",
+      "built": true,
+      "unlock": "dcaae95a05"
+    },
+    {
+      "number": "130",
+      "title_short": "10 free GitHub repos that turn Claude into a video editor: all ten links, each with what it does",
+      "section": "AI Tools",
+      "date": "12-2026",
+      "keyword": "EDIT",
+      "lastmod": "2026-12-21",
+      "built": true,
+      "unlock": "69aa019f1a"
+    },
+    {
+      "number": "131",
+      "title_short": "The book that hangs past the table edge: the overhang numbers for your own books",
+      "section": "Maths for life",
+      "date": "12-2026",
+      "keyword": "BOOKS",
+      "lastmod": "2026-12-21",
+      "built": true,
+      "unlock": "b81275dc2d"
     }
   ],
   "teardowns": [

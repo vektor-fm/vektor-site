@@ -1,0 +1,21 @@
+{
+  "number": "131",
+  "title": "vektor /// no. 131 · The BOOKS page: how far your own books can hang past the table edge",
+  "description": "The numbers from the book-stack video: book n adds 1/(2n) of a book length, the overhang for 1 to 19 books, why every doubling adds at least a quarter of a book so there is no limit, and how to work it out for your own book length.",
+  "og_title": "The BOOKS page · vektor /// no. 131",
+  "og_description": "Four identical books can hang a whole book past the table edge: 12 + 6 + 4 + 3 = 25 cm with 24 cm books. Here are the numbers for any number of books, and for your own.",
+  "og_image": "https://vektor-fm.github.io/vektor-site/og/vektor-og.png",
+  "og_alt": "Vektor · the BOOKS page",
+  "og_url": "https://vektor-fm.github.io/vektor-site/no-131.html",
+  "canonical": "https://vektor-fm.github.io/vektor-site/no-131.html",
+  "tw_title": "The BOOKS page · vektor /// no. 131",
+  "tw_description": "Four identical books can hang a whole book past the table edge: 12 + 6 + 4 + 3 = 25 cm with 24 cm books. Here are the numbers for any number of books, and for your own.",
+  "tw_image": "https://vektor-fm.github.io/vektor-site/og/vektor-og.png",
+  "marker": "The BOOKS page · the overhang numbers",
+  "sticky_text": "Follow <b>@vektor.fm</b> → the maths hiding in everyday things",
+  "backref_html": "A new keyword drops every week: <b>catch it first on the reel</b>, follow @vektor.fm. <a href=\"./index.html\">Back to the index</a>",
+  "footer_meta": "/// no. 131 / books / 12-2026 · read at the source",
+  "copy_event": null,
+  "subscribe_track": false,
+  "slug": "no131"
+}
