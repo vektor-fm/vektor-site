@@ -1,0 +1,40 @@
+<div id="no132-page">
+<section class="hero">
+  <div class="kick eye">The ULTRON page · the repo and the setup guide</div>
+  <h1 class="disp">Forget Jarvis, someone built Ultron and made it free<span class="dot">.</span></h1>
+  <p class="sub">Open Ultron is a free voice assistant for your PC, built on OpenJarvis, Stanford's personal AI. Say "Ultron" and it answers out loud. Below: the repo, the setup guide you paste into your coding agent, the one free key, and the one step that makes it work offline. Everything here is as the repo's own README and setup guide state it (read 2026-12-22).</p>
+  <div class="actions"><a class="btn primary" data-goatcounter-click="no132-jump-repo" href="#repo">The repo</a><a class="btn" data-goatcounter-click="no132-jump-setup" href="#setup">Jump to the setup</a></div>
+</section>
+<div class="fig"><h2 class="kick" id="repo">Fig. 01 ·</h2><h2 class="disp">The repo<span class="dot">.</span></h2><p class="sub">Apache-2.0, free to use.</p></div>
+<section class="issues">
+  <article class="issue"><h3>1 · Open Ultron</h3><p>"Talk to your PC. It answers. Then it does the work." You wake it with "Ultron" and it answers out loud. Time, volume, media, brightness, lock and opening apps run in about 0.1 s with no AI call at all. It answers from your Google Calendar, reads your Gmail and can draft a reply (it never sends mail on its own), and a local vision model looks at your screen and explains it; the screenshot never leaves your PC.</p><ul>
+    <li><a href="https://github.com/codeWithNitish01/OpenUltron" target="_blank" rel="noopener">github.com/codeWithNitish01/OpenUltron</a></li>
+  </ul></article>
+  <article class="issue"><h3>2 · Built on OpenJarvis</h3><p>"OpenJarvis: Personal AI, On Personal Devices", from the Scaling Intelligence Lab at Stanford University. Open Ultron's README: "Open Ultron would not exist without OpenJarvis, created and owned by the open-jarvis organization."</p><ul>
+    <li><a href="https://github.com/open-jarvis/OpenJarvis" target="_blank" rel="noopener">github.com/open-jarvis/OpenJarvis</a></li>
+    <li><a href="https://scalingintelligence.stanford.edu/pubs/openjarvis/" target="_blank" rel="noopener">scalingintelligence.stanford.edu/pubs/openjarvis</a></li>
+  </ul></article>
+</section>
+<div class="fig" id="setup"><h2 class="kick">Fig. 02 ·</h2><h2 class="disp">Let your coding agent install it<span class="dot">.</span></h2><p class="sub">The setup guide is written so an agent can run it straight from the repo.</p></div>
+<section class="issues">
+  <article class="issue"><h3>3 · The setup guide</h3><p>The repo's "PC Voice Assistant &amp; Agent-Driven Setup" guide is written "so both developers and automated setup agents can execute them directly from this repository". Open Claude Code, Codex or any coding agent and paste this:</p><pre class="code"><code>Install Open Ultron on this PC. Follow the setup guide at
+https://github.com/codeWithNitish01/OpenUltron/blob/main/docs/getting-started/voice-assistant.md
+step by step. Check what is already installed first, and ask me
+before you add any API key.</code></pre><ul>
+    <li><a href="https://github.com/codeWithNitish01/OpenUltron/blob/main/docs/getting-started/voice-assistant.md" target="_blank" rel="noopener">docs/getting-started/voice-assistant.md</a></li>
+  </ul></article>
+  <article class="issue"><h3>4 · The one free key</h3><p>Grab a free key at build.nvidia.com (it starts with <code>nvapi-</code>), or use OpenRouter, where models whose name ends in <code>:free</code> cost nothing. The guide adds it in its OmniRoute step. The README: "You never need a credit card to run Ultron."</p><ul>
+    <li><a href="https://build.nvidia.com" target="_blank" rel="noopener">build.nvidia.com</a></li>
+  </ul></article>
+  <article class="issue"><h3>5 · Offline</h3><p>When the internet drops, Ultron "answers from Ollama whenever OmniRoute is unreachable", a local model that runs on a 4 GB GPU. Pull it once while you are still online:</p><pre class="code"><code>ollama pull qwen3.5:2b</code></pre></article>
+  <article class="issue"><h3>6 · What you need</h3><p>Windows 10/11 for the desktop orb, Pilot and most PC control (opening apps by name also works on macOS). The guide also installs <code>uv</code> and Node.js. Claude Code and Codex are separate products; whether your plan for them is free is not covered here.</p></article>
+</section>
+<div class="fig" id="sources"><h2 class="kick">Fig. 03 ·</h2><h2 class="disp">The sources<span class="dot">.</span></h2></div>
+<section class="issues">
+  <article class="issue"><h3>Read at the source, 2026-12-22</h3><ul>
+    <li><a href="https://github.com/codeWithNitish01/OpenUltron" target="_blank" rel="noopener">Open Ultron README</a> (Apache License 2.0, a derivative work of OpenJarvis)</li>
+    <li><a href="https://github.com/codeWithNitish01/OpenUltron/blob/main/docs/getting-started/voice-assistant.md" target="_blank" rel="noopener">Open Ultron setup guide</a></li>
+    <li><a href="https://scalingintelligence.stanford.edu/pubs/openjarvis/" target="_blank" rel="noopener">OpenJarvis, Stanford Scaling Intelligence Lab</a></li>
+  </ul><p>Adapted from @chenbuildsai's reel. Not affiliated with Stanford, NVIDIA, Google, Anthropic or OpenAI.</p></article>
+</section>
+</div>
