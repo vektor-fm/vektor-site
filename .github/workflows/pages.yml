@@ -29,7 +29,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deployment_retry.outputs.page_url || steps.deployment.outputs.page_url }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -56,8 +56,28 @@ jobs:
         with:
           path: '.'
 
+      # GitHub sometimes fails the deploy with "Fetching artifact metadata failed" /
+      # "No artifacts named github-pages were found" right after a good upload (an
+      # eventual-consistency race on their side, not a site fault). continue-on-error
+      # keeps the job alive so the retry below can run; the retry is the one that
+      # decides the job result (it is NOT continue-on-error, so a second failure still
+      # fails the run and the verify step is skipped). Any first failure is retried
+      # once: Actions cannot read the log of a sibling step, so the error text cannot
+      # be matched, and a retry of an unrelated deploy error simply fails again.
       - name: Deploy
         id: deployment
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+
+      - name: Wait 30 s before retrying the deploy
+        if: steps.deployment.outcome == 'failure'
+        run: |
+          echo "::warning::deploy-pages failed once (usually GitHub's artifact-metadata race); retrying in 30 s"
+          sleep 30
+
+      - name: Deploy (retry)
+        id: deployment_retry
+        if: steps.deployment.outcome == 'failure'
         uses: actions/deploy-pages@v4
 
       # A green deploy does not prove the page is reachable — the legacy
@@ -65,7 +85,7 @@ jobs:
       # the DM funnel actually points at.
       - name: Verify the funnel's pages resolve
         run: |
-          base="${{ steps.deployment.outputs.page_url }}"
+          base="${{ steps.deployment_retry.outputs.page_url || steps.deployment.outputs.page_url }}"
           base="${base%/}"
           fail=0
           for p in index.html no-026.html no-030.html no-031.html \
