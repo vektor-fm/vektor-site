@@ -1,0 +1,21 @@
+{
+  "number": "135",
+  "title": "vektor /// no. 135 · The INJECTION page: why one line logs you in, and the prepared-statement swap",
+  "description": "SQL injection on one page: why a quote, OR 1=1 and two dashes make a login check true for every user, the prepared-statement swap for your login query in Java, PHP and .NET as OWASP documents it, and the OWASP cheat sheet.",
+  "og_title": "The INJECTION page · vektor /// no. 135",
+  "og_description": "Type one strange line into a login's email box and the site signs you in as the first user. Most of the time, that's the admin. The fix, on one page.",
+  "og_image": "https://vektor-fm.github.io/vektor-site/og/vektor-og.png",
+  "og_alt": "Vektor · the INJECTION page",
+  "og_url": "https://vektor-fm.github.io/vektor-site/no-135.html",
+  "canonical": "https://vektor-fm.github.io/vektor-site/no-135.html",
+  "tw_title": "The INJECTION page · vektor /// no. 135",
+  "tw_description": "Type one strange line into a login's email box and the site signs you in as the first user. Most of the time, that's the admin. The fix, on one page.",
+  "tw_image": "https://vektor-fm.github.io/vektor-site/og/vektor-og.png",
+  "marker": "The INJECTION page · the cheat sheet and the swap",
+  "sticky_text": "Follow <b>@vektor.fm</b> → one tool a builder can use, every day",
+  "backref_html": "A new keyword drops every week: <b>catch it first on the reel</b>, follow @vektor.fm. <a href=\"./index.html\">Back to the index</a>",
+  "footer_meta": "/// no. 135 / injection / 12-2026 · read at the source",
+  "copy_event": null,
+  "subscribe_track": false,
+  "slug": "no135"
+}

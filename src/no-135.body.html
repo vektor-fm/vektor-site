@@ -1,0 +1,44 @@
+<div id="no135-page">
+<section class="hero">
+  <div class="kick eye">The INJECTION page · the cheat sheet and the swap</div>
+  <h1 class="disp">One line in the email box logs you in<span class="dot">.</span></h1>
+  <p class="sub">A login built by pasting your typing into its database question can't tell the developer's words from yours. A quote mark shuts the email slot early, OR 1=1 is true for every user, and two dashes skip the password check, so the database hands back every user and the site signs you in as the first one. Below: the broken query and the prepared-statement swap in three common stacks, as OWASP documents them, and the sources.</p>
+  <div class="actions"><a class="btn primary" data-goatcounter-click="no135-jump-swap" href="#swap">The exact swap</a><a class="btn" data-goatcounter-click="no135-jump-sources" href="#sources">The cheat sheet</a></div>
+</section>
+<div class="fig"><h2 class="kick" id="why">Fig. 01 ·</h2><h2 class="disp">Why the line works<span class="dot">.</span></h2><p class="sub">The query the site builds, before and after your typing drops into the email slot.</p></div>
+<section class="issues">
+  <article class="issue"><h3>1 · The broken login query</h3><pre class="code"><code>query = "SELECT * FROM users WHERE email = '" + email
+      + "' AND password = '" + password + "'"</code></pre><p>The site glues your typing into the sentence it sends. Whatever you type becomes part of the question.</p></article>
+  <article class="issue"><h3>2 · What the database reads</h3><pre class="code"><code>typed in the email box:   ' OR 1=1 --
+
+SELECT * FROM users WHERE email = '' OR 1=1 --' AND password = '...'</code></pre><p>The quote closes the email slot with nothing in it. <code>OR 1=1</code> is true on every row. <code>--</code> starts a comment, so the password check is never read. Every user comes back, and the site signs you in as row one.</p></article>
+</section>
+<div class="fig" id="swap"><h2 class="kick">Fig. 02 ·</h2><h2 class="disp">The swap: send the question first<span class="dot">.</span></h2><p class="sub">A prepared statement sends the query with blanks, then your typing on its own. Typing can only fill a blank; it can't rewrite the question. The patterns below follow the OWASP Query Parameterization Cheat Sheet, applied to the login query.</p></div>
+<section class="issues">
+  <article class="issue"><h3>3 · Java (JDBC)</h3><pre class="code"><code>String query = "SELECT * FROM users WHERE email = ?";
+PreparedStatement pstmt = connection.prepareStatement(query);
+pstmt.setString(1, email);
+ResultSet results = pstmt.executeQuery();
+// then check the password hash in code</code></pre></article>
+  <article class="issue"><h3>4 · PHP (PDO)</h3><pre class="code"><code>$stmt = $dbh-&gt;prepare("SELECT * FROM users WHERE email = :email");
+$stmt-&gt;bindParam(':email', $email);
+$stmt-&gt;execute();
+// then check the password with password_verify() in code</code></pre></article>
+  <article class="issue"><h3>5 · .NET (SqlCommand)</h3><pre class="code"><code>string sql = "SELECT * FROM users WHERE email = @Email";
+SqlCommand command = new SqlCommand(sql, connection);
+command.Parameters.Add(new SqlParameter("@Email", SqlDbType.NVarChar));
+command.Parameters["@Email"].Value = email;
+// then check the password hash in code</code></pre><p>One more thing the film leaves out: a real login never stores or compares the plain password. Store a password hash and check it in code; the prepared statement fixes the injection, the hash protects the passwords if the table ever leaks. As OWASP puts it, parameter binding "does not decide whether the caller may access the matching account".</p></article>
+</section>
+<div class="fig" id="sources"><h2 class="kick">Fig. 03 ·</h2><h2 class="disp">The cheat sheet and the sources<span class="dot">.</span></h2></div>
+<section class="issues">
+  <article class="issue"><h3>OWASP SQL Injection Prevention Cheat Sheet</h3><p>"Parameter binding prevents this value from changing SQL syntax." Parameterized queries are its preferred defence; manual escaping is "strongly discouraged". OWASP Cheat Sheet Series, licensed CC BY-SA 4.0.</p><ul>
+    <li><a href="https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html" target="_blank" rel="noopener">OWASP, SQL Injection Prevention Cheat Sheet</a></li>
+    <li><a href="https://cheatsheetseries.owasp.org/cheatsheets/Query_Parameterization_Cheat_Sheet.html" target="_blank" rel="noopener">OWASP, Query Parameterization Cheat Sheet</a> (more stacks: Ruby, Perl, Rust, Cold Fusion)</li>
+    <li><a href="https://top10.owasp.org/2025/A05_2025-Injection" target="_blank" rel="noopener">OWASP Top 10:2025, A05 Injection</a> (#5 in 2025; SQL injection, CWE-89)</li>
+    <li><a href="https://ico.org.uk/about-the-ico/media-centre/talktalk-cyber-attack-how-the-ico-investigation-unfolded" target="_blank" rel="noopener">ICO, TalkTalk cyber attack: how the ICO investigation unfolded</a> (2015; 156,959 customer accounts, TalkTalk statement of 6 November 2015)</li>
+    <li><a href="https://en.wikipedia.org/wiki/2023_MOVEit_data_breach" target="_blank" rel="noopener">2023 MOVEit data breach</a> (a SQL injection zero-day in MOVEit Transfer, CVE-2023-34362; over two thousand organizations by Emsisoft's count)</li>
+    <li><a href="https://phrack.org/issues/54/nt-web-technology-vulnerabilities.html" target="_blank" rel="noopener">Phrack 54, article 8</a> (rain.forest.puppy, December 1998)</li>
+  </ul><p>Check only logins you own or are allowed to test. Adapted from @virex.explains's reel.</p></article>
+</section>
+</div>

@@ -843,6 +843,16 @@
       "lastmod": "2026-12-22",
       "built": true,
       "unlock": "805beac593"
+    },
+    {
+      "number": "135",
+      "title_short": "SQL injection: one line logs you in",
+      "section": "Builder security",
+      "date": "12-2026",
+      "keyword": "INJECTION",
+      "lastmod": "2026-12-23",
+      "built": true,
+      "unlock": "0a76bf2224"
     }
   ],
   "teardowns": [
