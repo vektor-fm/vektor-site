@@ -1,0 +1,21 @@
+{
+  "number": "136",
+  "title": "vektor /// no. 136 · The LOCKDOWN page: the first-hour checklist for a new server",
+  "description": "Bots scan every address on the internet, so a new server is tried before anyone knows it exists. Lock it down in the first hour: the three UFW lines, SSH keys only, .env out of the served folder, and the Docker gotcha.",
+  "og_title": "The LOCKDOWN page · vektor /// no. 136",
+  "og_description": "Bots never needed to know your server exists. They knock on every address on the internet. The first-hour checklist for a new server, on one page.",
+  "og_image": "https://vektor-fm.github.io/vektor-site/og/vektor-og.png",
+  "og_alt": "Vektor · the LOCKDOWN page",
+  "og_url": "https://vektor-fm.github.io/vektor-site/no-136.html",
+  "canonical": "https://vektor-fm.github.io/vektor-site/no-136.html",
+  "tw_title": "The LOCKDOWN page · vektor /// no. 136",
+  "tw_description": "Bots never needed to know your server exists. They knock on every address on the internet. The first-hour checklist for a new server, on one page.",
+  "tw_image": "https://vektor-fm.github.io/vektor-site/og/vektor-og.png",
+  "marker": "The LOCKDOWN page · the first-hour checklist",
+  "sticky_text": "Follow <b>@vektor.fm</b> → one tool a builder can use, every day",
+  "backref_html": "A new keyword drops every week: <b>catch it first on the reel</b>, follow @vektor.fm. <a href=\"./index.html\">Back to the index</a>",
+  "footer_meta": "/// no. 136 / lockdown / 12-2026 · read at the source",
+  "copy_event": null,
+  "subscribe_track": false,
+  "slug": "no136"
+}

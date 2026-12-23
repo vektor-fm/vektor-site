@@ -1,0 +1,41 @@
+<div id="no136-page">
+<section class="hero">
+  <div class="kick eye">The LOCKDOWN page · the first-hour checklist</div>
+  <h1 class="disp">Bots find your new server in 74 seconds<span class="dot">.</span></h1>
+  <p class="sub">Bots never need to know your server exists. There are only about 4.3 billion IPv4 addresses, and one free scanner, ZMap, can knock on all of them in under 45 minutes; a new certificate lands in a public log the bots read live. So every new server gets tried within minutes. Below: the checklist to run in its first hour, as commands you can copy, and the sources.</p>
+  <div class="actions"><a class="btn primary" data-goatcounter-click="no136-jump-checklist" href="#checklist">The checklist</a><a class="btn" data-goatcounter-click="no136-jump-sources" href="#sources">The sources</a></div>
+</section>
+<div class="fig" id="checklist"><h2 class="kick">Fig. 01 ·</h2><h2 class="disp">Close every door you don't use<span class="dot">.</span></h2><p class="sub">UFW on Ubuntu: deny everything coming in by default, let SSH through, then switch it on. Allow SSH before you enable it, or you lock yourself out.</p></div>
+<section class="issues">
+  <article class="issue"><h3>1 · Firewall: default deny</h3><pre class="code"><code>sudo ufw default deny incoming
+sudo ufw allow ssh
+sudo ufw enable
+sudo ufw status verbose</code></pre><p>Open only the ports you actually use (a web server adds <code>sudo ufw allow 'Nginx Full'</code>). With default deny, a probe to a closed port gets no answer, so the port goes silent.</p></article>
+  <article class="issue"><h3>2 · SSH keys only, no passwords</h3><pre class="code"><code># /etc/ssh/sshd_config
+PasswordAuthentication no
+
+sudo systemctl restart ssh</code></pre><p>Check that you can log in with your key in a second window before you restart SSH. Bots guess usernames like admin, sol and solana all day; with passwords off there is nothing to guess.</p></article>
+  <article class="issue"><h3>3 · Keep .env out of the folder your site serves</h3><pre class="code"><code>/srv/leo-app/.env       # secrets: outside the web root
+/srv/leo-app/public/    # the only folder the web server serves</code></pre><p>.env holds your app's passwords and keys, and it is one of the first files bots ask a new site for.</p></article>
+  <article class="issue"><h3>4 · The Docker gotcha</h3><p>Any port you publish with Docker (<code>-p 8080:80</code>) skips UFW. In Docker's own words: "Packets are routed before the firewall rules can be applied, effectively ignoring your firewall configuration." Publish only what must be public, bind the rest to 127.0.0.1 (<code>-p 127.0.0.1:8080:80</code>), and never expose the Docker API (port 2375) to the internet: an open one lets anyone start a container, and campaigns scan for it to run crypto miners.</p></article>
+</section>
+<div class="fig"><h2 class="kick">Fig. 02 ·</h2><h2 class="disp">See it yourself<span class="dot">.</span></h2></div>
+<section class="issues">
+  <article class="issue"><h3>Your domain in the public log</h3><p>Every HTTPS certificate is written into a public Certificate Transparency log. Search your own domain on crt.sh to see what the bots see.</p><ul>
+    <li><a href="https://crt.sh/" target="_blank" rel="noopener">crt.sh, Certificate Search</a></li>
+    <li><a href="https://zmap.io/" target="_blank" rel="noopener">The ZMap Project</a> ("scan the entire public IPv4 address space on a single port in under 45 minutes" on a gigabit connection)</li>
+  </ul></article>
+</section>
+<div class="fig" id="sources"><h2 class="kick">Fig. 03 ·</h2><h2 class="disp">The sources<span class="dot">.</span></h2></div>
+<section class="issues">
+  <article class="issue"><h3>Read at the source</h3><ul>
+    <li><a href="https://wiki.ubuntu.com/UFW" target="_blank" rel="noopener">Ubuntu wiki, UFW</a> (default deny incoming, allow outgoing; <code>ufw allow ssh</code>, <code>ufw enable</code>)</li>
+    <li><a href="https://docs.docker.com/engine/network/packet-filtering-firewalls/" target="_blank" rel="noopener">Docker docs, Packet filtering and firewalls</a> (Docker and ufw)</li>
+    <li><a href="https://en.wikipedia.org/wiki/Certificate_Transparency" target="_blank" rel="noopener">Certificate Transparency</a> (append-only public logs of every issued certificate)</li>
+    <li><a href="https://en.wikipedia.org/wiki/IPv4_address_exhaustion" target="_blank" rel="noopener">IPv4 address exhaustion</a> (2^32, 4,294,967,296 addresses)</li>
+    <li><a href="https://www.rfc-editor.org/rfc/rfc9293.html" target="_blank" rel="noopener">RFC 9293, section 3.5.2</a> (a closed port answers with a reset)</li>
+    <li><a href="https://unit42.paloaltonetworks.com/exposed-services-public-clouds/" target="_blank" rel="noopener">Unit 42, Exposed services in public clouds</a> (2021: 80% of 320 honeypots compromised within 24 hours)</li>
+    <li><a href="https://isc.sans.edu/diary/29806" target="_blank" rel="noopener">SANS ISC diary, 2023-05-03</a> (/.env among the most requested paths)</li>
+  </ul><p>The 74 seconds, the 9,000 attempts and the 12 seconds after the certificate are from @speedy_devv's own test; the film is adapted from his reel. Leo is made up. Lock down only servers you own.</p></article>
+</section>
+</div>

@@ -853,6 +853,16 @@
       "lastmod": "2026-12-23",
       "built": true,
       "unlock": "0a76bf2224"
+    },
+    {
+      "number": "136",
+      "title_short": "Bots find your new server in 74 seconds",
+      "section": "Builder security",
+      "date": "12-2026",
+      "keyword": "LOCKDOWN",
+      "lastmod": "2026-12-23",
+      "built": true,
+      "unlock": "1fd091af1c"
     }
   ],
   "teardowns": [
