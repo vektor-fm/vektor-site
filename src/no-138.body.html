@@ -1,0 +1,40 @@
+<div id="no138-page">
+<section class="hero">
+  <div class="kick eye">The INHOUSE page · the five-layer checklist</div>
+  <h1 class="disp">Your company's own AI: from $8,000 a month to $100<span class="dot">.</span></h1>
+  <p class="sub">Self-hosting an open model keeps the customer data in the building, but a giant model on GPUs that run all day is how the bill reaches $8,000 a month. Each layer below removes one waste; in the film's worked example the bill ends at about $100. Then the one step that undoes it all, and the sources.</p>
+  <div class="actions"><a class="btn primary" data-goatcounter-click="no138-jump-checklist" href="#checklist">The checklist</a><a class="btn" data-goatcounter-click="no138-jump-undo" href="#undo">The one step</a><a class="btn" data-goatcounter-click="no138-jump-sources" href="#sources">The sources</a></div>
+</section>
+<div class="fig"><h2 class="kick" id="checklist">Fig. 01 ·</h2><h2 class="disp">Five layers, one waste each<span class="dot">.</span></h2><p class="sub">Start from an open model on your own GPU (Llama, Gemma or Qwen from Hugging Face). A 70B model at 16 bits is about 140 GB, so it needs several GPUs; that is the $8,000 starting point.</p></div>
+<section class="issues">
+  <article class="issue"><h3>1 · A small model on one GPU</h3><p>A support bot hears the same few questions all day, so it does not need a giant model. An 8B model at 16 bits is about 16 GB and fits one 24 GB card such as the NVIDIA L4. In the worked example the bill falls to $750 a month.</p><ul>
+    <li><a href="https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct" target="_blank" rel="noopener">meta-llama/Llama-3.1-8B-Instruct</a></li>
+    <li><a href="https://huggingface.co/Qwen/Qwen3-8B" target="_blank" rel="noopener">Qwen/Qwen3-8B</a> (apache-2.0)</li>
+  </ul></article>
+  <article class="issue"><h3>2 · A one-time fine-tune on your own chats</h3><p>A small model trips over how your customers really write. Fine-tune it once on your old support chats (the example uses 50,000, for under $40) and it answers like the big one. Do the data prep on your own machine: see the one step below.</p></article>
+  <article class="issue"><h3>3 · vLLM: batch the customers</h3><pre class="code"><code>pip install vllm
+vllm serve meta-llama/Llama-3.1-8B-Instruct</code></pre><p>One request at a time means the 9 a.m. rush queues for an hour. vLLM is "a high-throughput and memory-efficient inference and serving engine for LLMs" with "continuous batching of incoming requests": dozens of people per pass, a bus instead of a taxi. The quickstart also shows <code>uv pip install vllm --torch-backend=auto</code>.</p></article>
+  <article class="issue"><h3>4 · 4-bit quantization</h3><p>Store every weight in 4 bits instead of 16. The 8B model drops from about 16 GB to about 5 GB, so the same card holds the model plus far more customers at once, instead of paying for a second card. vLLM serves quantized builds (its README lists GPTQ, AWQ, INT4, INT8 and FP8): pick a 4-bit build of your model on Hugging Face. Test answers on your own chats afterwards; some low-bit builds lose quality.</p></article>
+  <article class="issue"><h3>5 · A serverless GPU</h3><p>A GPU that runs 24 hours for 3 hours of real work bills you for 21 idle ones. A serverless host sleeps the GPU when nobody is asking, wakes it in seconds, and bills per second; Modal, for example, stops charging once the app scales to zero. In the worked example the bill goes from $750 to about $100.</p><ul>
+    <li><a href="https://modal.com/pricing" target="_blank" rel="noopener">Modal pricing</a> (per-second GPU billing)</li>
+  </ul></article>
+</section>
+<div class="fig" id="undo"><h2 class="kick">Fig. 02 ·</h2><h2 class="disp">The one step that undoes it all<span class="dot">.</span></h2></div>
+<section class="issues">
+  <article class="issue"><h3>Never clean training data through a hosted API</h3><p>In the film, someone ran all 50,000 chats through GPT's API to tidy them before the fine-tune, so every name, address and phone number went to someone else's server anyway. Clean, label and de-duplicate the chats on the same box, or with your self-hosted model, and keep the cleanup script off any external endpoint. Under GDPR, a transfer of personal data to a third country is allowed only on the conditions of Chapter V.</p><ul>
+    <li><a href="https://gdpr-info.eu/art-44-gdpr/" target="_blank" rel="noopener">GDPR Article 44, general principle for transfers</a></li>
+  </ul></article>
+</section>
+<div class="fig" id="sources"><h2 class="kick">Fig. 03 ·</h2><h2 class="disp">The sources<span class="dot">.</span></h2></div>
+<section class="issues">
+  <article class="issue"><h3>Read at the source</h3><ul>
+    <li><a href="https://github.com/vllm-project/vllm" target="_blank" rel="noopener">vLLM on GitHub</a> (continuous batching; GPTQ, AWQ, INT4, INT8, FP8)</li>
+    <li><a href="https://docs.vllm.ai/en/latest/getting_started/quickstart.html" target="_blank" rel="noopener">vLLM quickstart</a> (install, <code>vllm serve</code>)</li>
+    <li><a href="https://huggingface.co/meta-llama/Llama-3.3-70B-Instruct" target="_blank" rel="noopener">meta-llama/Llama-3.3-70B-Instruct</a> (70B, BF16: about 140 GB)</li>
+    <li><a href="https://huggingface.co/google/gemma-3-27b-it" target="_blank" rel="noopener">google/gemma-3-27b-it</a> (open weights, Gemma licence)</li>
+    <li><a href="https://www.nvidia.com/en-us/data-center/l4/" target="_blank" rel="noopener">NVIDIA L4</a> (24 GB GPU memory)</li>
+    <li><a href="https://modal.com/pricing" target="_blank" rel="noopener">Modal pricing</a> (per-second billing, no charge at zero containers)</li>
+    <li><a href="https://gdpr-info.eu/art-44-gdpr/" target="_blank" rel="noopener">GDPR Article 44</a></li>
+  </ul><p>The dollar figures ($8,000, $750, under $40, about $100), the 50,000 chats and the customer counts are @khalidxah's worked example; the film is adapted from his reel. Your own bill depends on your model, host and traffic. Nico and its customers are made up.</p></article>
+</section>
+</div>

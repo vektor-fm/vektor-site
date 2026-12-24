@@ -863,6 +863,26 @@
       "lastmod": "2026-12-23",
       "built": true,
       "unlock": "1fd091af1c"
+    },
+    {
+      "number": "138",
+      "title_short": "Your company's own AI: from $8,000 a month to $100",
+      "section": "AI tools",
+      "date": "12-2026",
+      "keyword": "INHOUSE",
+      "lastmod": "2026-12-24",
+      "built": true,
+      "unlock": "6c5cafbea8"
+    },
+    {
+      "number": "139",
+      "title_short": "The singularity: what it means, the proof and the bill to ban it, every source",
+      "section": "The frontier",
+      "date": "12-2026",
+      "keyword": "SINGULARITY",
+      "lastmod": "2026-12-24",
+      "built": true,
+      "unlock": "89d1ac94e1"
     }
   ],
   "teardowns": [
