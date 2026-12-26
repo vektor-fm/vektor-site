@@ -893,6 +893,16 @@
       "lastmod": "2026-12-25",
       "built": true,
       "unlock": "d06a71263d"
+    },
+    {
+      "number": "140",
+      "title_short": "Red teaming: five hidden lines to test your own AI agent",
+      "section": "Builder security",
+      "date": "12-2026",
+      "keyword": "REDTEAM",
+      "lastmod": "2026-12-26",
+      "built": true,
+      "unlock": "4c89d60f8c"
     }
   ],
   "teardowns": [

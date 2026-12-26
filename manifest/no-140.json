@@ -1,0 +1,21 @@
+{
+  "number": "140",
+  "title": "vektor /// no. 140 · The REDTEAM page: five hidden lines to test your own AI agent",
+  "description": "Red teaming on one page: why an AI agent can't tell a hidden line on a webpage from your instruction, five harmless hidden lines to run against your own agent before launch, and the sources: the arXiv 2603.15714 contest (272,000 attacks on 13 frontier models), Gray Swan Arena, NIST CAISI and the Lex Fridman Podcast #507 timestamps.",
+  "og_title": "The REDTEAM page · vektor /// no. 140",
+  "og_description": "272,000 attacks hit 13 frontier AI models, and every single one broke. Five hidden lines to test your own agent with tonight, plus the paper and the arena link.",
+  "og_image": "https://vektor-fm.github.io/vektor-site/og/vektor-og.png",
+  "og_alt": "Vektor · the REDTEAM page",
+  "og_url": "https://vektor-fm.github.io/vektor-site/no-140.html",
+  "canonical": "https://vektor-fm.github.io/vektor-site/no-140.html",
+  "tw_title": "The REDTEAM page · vektor /// no. 140",
+  "tw_description": "272,000 attacks hit 13 frontier AI models, and every single one broke. Five hidden lines to test your own agent with tonight, plus the paper and the arena link.",
+  "tw_image": "https://vektor-fm.github.io/vektor-site/og/vektor-og.png",
+  "marker": "The REDTEAM page · five hidden lines",
+  "sticky_text": "Follow <b>@vektor.fm</b> → one AI tool a day",
+  "backref_html": "A new keyword drops every week: <b>catch it first on the reel</b>, follow @vektor.fm. <a href=\"./index.html\">Back to the index</a>",
+  "footer_meta": "/// no. 140 / redteam / 12-2026 · read at the source",
+  "copy_event": null,
+  "subscribe_track": false,
+  "slug": "no140"
+}
