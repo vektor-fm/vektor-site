@@ -1,0 +1,21 @@
+{
+  "number": "143",
+  "title": "vektor /// no. 143 · The BULB page: the one-paragraph starter prompt for Claude Code",
+  "description": "Agentic coding on one page: a one-paragraph starter prompt that gives Claude Code the goal instead of the steps, a second prompt for a feature-request form, and the exact Lex Fridman Podcast #507 minutes where Boris Cherny tells the smart bulb story.",
+  "og_title": "The BULB page · vektor /// no. 143",
+  "og_description": "The guy who built Claude Code typed one sentence and got a smart bulb app back. The starter prompt to try it yourself, plus the exact podcast minutes.",
+  "og_image": "https://vektor-fm.github.io/vektor-site/og/vektor-og.png",
+  "og_alt": "Vektor · the BULB page",
+  "og_url": "https://vektor-fm.github.io/vektor-site/no-143.html",
+  "canonical": "https://vektor-fm.github.io/vektor-site/no-143.html",
+  "tw_title": "The BULB page · vektor /// no. 143",
+  "tw_description": "The guy who built Claude Code typed one sentence and got a smart bulb app back. The starter prompt to try it yourself, plus the exact podcast minutes.",
+  "tw_image": "https://vektor-fm.github.io/vektor-site/og/vektor-og.png",
+  "marker": "The BULB page · the starter prompt",
+  "sticky_text": "Follow <b>@vektor.fm</b> → one AI tool a day",
+  "backref_html": "A new keyword drops every week: <b>catch it first on the reel</b>, follow @vektor.fm. <a href=\"./index.html\">Back to the index</a>",
+  "footer_meta": "/// no. 143 / bulb / 12-2026 · read at the source",
+  "copy_event": null,
+  "subscribe_track": false,
+  "slug": "no143"
+}

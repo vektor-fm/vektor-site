@@ -1,0 +1,21 @@
+{
+  "number": "141",
+  "title": "vektor /// no. 141 · The PROBE page: seeing a hijack inside the model",
+  "description": "Mechanistic interpretability on one page: what a probe reads inside a model, why a hijacked model's own words can look clean, what Anthropic does when the probe fires, the two Lex Fridman Podcast #507 timestamps and Anthropic's 2024 probes paper.",
+  "og_title": "The PROBE page · vektor /// no. 141",
+  "og_description": "A web page can hijack an AI agent without it knowing. The probe on the model's neurons that catches it, both podcast timestamps and Anthropic's probes paper.",
+  "og_image": "https://vektor-fm.github.io/vektor-site/og/vektor-og.png",
+  "og_alt": "Vektor · the PROBE page",
+  "og_url": "https://vektor-fm.github.io/vektor-site/no-141.html",
+  "canonical": "https://vektor-fm.github.io/vektor-site/no-141.html",
+  "tw_title": "The PROBE page · vektor /// no. 141",
+  "tw_description": "A web page can hijack an AI agent without it knowing. The probe on the model's neurons that catches it, both podcast timestamps and Anthropic's probes paper.",
+  "tw_image": "https://vektor-fm.github.io/vektor-site/og/vektor-og.png",
+  "marker": "The PROBE page · inside the model",
+  "sticky_text": "Follow <b>@vektor.fm</b> → one AI tool a day",
+  "backref_html": "A new keyword drops every week: <b>catch it first on the reel</b>, follow @vektor.fm. <a href=\"./index.html\">Back to the index</a>",
+  "footer_meta": "/// no. 141 / probe / 12-2026 · read at the source",
+  "copy_event": null,
+  "subscribe_track": false,
+  "slug": "no141"
+}

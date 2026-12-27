@@ -1,0 +1,32 @@
+<div id="no142-page">
+<section class="hero">
+  <div class="kick eye">The BITTER page · the delete checklist</div>
+  <h1 class="disp">The team that built Claude Code deleted 80% of its system prompt<span class="dot">.</span></h1>
+  <p class="sub">That is the bitter lesson. Rich Sutton wrote it in 2019: general methods that use more compute beat the clever rules people build in by hand. Boris Cherny, who created Claude Code, says it now eats the scaffolding around the model: every rule in a prompt is a crutch for something the model couldn't do yet, and when the next model can, it goes. Below: five questions to ask of every rule in your own CLAUDE.md, the Freehand harness that tested the idea, and the sources.</p>
+  <div class="actions"><a class="btn primary" data-goatcounter-click="no142-jump-checklist" href="#checklist">The delete checklist</a><a class="btn" data-goatcounter-click="no142-jump-sources" href="#sources">Freehand and the essay</a></div>
+</section>
+<div class="fig"><h2 class="kick" id="why">Fig. 01 ·</h2><h2 class="disp">What Boris says they delete<span class="dot">.</span></h2><p class="sub">His words on Lex Fridman Podcast #507, not ours: as the model improves, the scaffolding around it gets deleted because the model no longer needs it.</p></div>
+<section class="issues">
+  <article class="issue"><h3>1 · The system prompt</h3><p>"When we shipped Opus 5, we deleted like 80% of the system prompt." At Opus 5.5, he says, "another 20 30 50% something like that". The tools go the same way: "we're constantly deleting tools" (1:08:44).</p></article>
+  <article class="issue"><h3>2 · Plan mode</h3><p>A year ago he went back and forth with Claude in plan mode. Now he hasn't used it "in a really really long time because Claude can just plan" (1:09:01).</p></article>
+  <article class="issue"><h3>3 · Claude Code itself</h3><p>Where it ends, in his words: maybe "we just delete Claude Code" and talk to the model over the API. He also says that today there's still added value in the harness (1:09:25).</p></article>
+</section>
+<div class="fig" id="checklist"><h2 class="kick">Fig. 02 ·</h2><h2 class="disp">The delete checklist<span class="dot">.</span></h2><p class="sub">Open your CLAUDE.md (or system prompt, or skill file) and run every rule through these five questions. Delete what fails, run one normal task, and bring back only what you actually miss. This is our test, built from Boris's idea; we have not measured how much it improves a given setup.</p></div>
+<section class="issues">
+  <article class="issue"><h3>1 · Would today's model do this anyway?</h3><p>Remove the line and ask for the same task. If the output is the same, the rule was a crutch. Delete it.</p></article>
+  <article class="issue"><h3>2 · Which model was it written for?</h3><p>A rule added to fix an older model's habit may fix nothing on the one you run now. If you can't name the mistake it prevents today, re-test it.</p></article>
+  <article class="issue"><h3>3 · Have you seen the mistake this month?</h3><p>Keep rules that stop a failure you have actually watched the current model make. Rules against failures you only fear are candidates to cut.</p></article>
+  <article class="issue"><h3>4 · Is it a workflow the model could choose itself?</h3><p>"Always plan first", "make a todo list", "think step by step": process rules like these are what Boris dropped with plan mode. Ask for the outcome instead and let the model pick the steps.</p></article>
+  <article class="issue"><h3>5 · Is it a fact the model can't know?</h3><p>Your build command, folder names, which branch deploys, what must never be touched: that is context, not scaffolding. Keep it, short and plain.</p></article>
+</section>
+<div class="fig" id="sources"><h2 class="kick">Fig. 03 ·</h2><h2 class="disp">Freehand, the essay and the sources<span class="dot">.</span></h2><p class="sub">Freehand gives the model a shell, its own memory file and a meter, "and let it decide everything else". On frontier models it beat each model's first-party harness (Claude Code, Codex, Gemini CLI) in all 11 settings, 5.1 points higher on average at about 45% lower cost. With lower-tier models the first-party harnesses won again (arXiv 2612.02442 abstract).</p></div>
+<section class="issues">
+  <article class="issue"><h3>Install Freehand</h3><pre class="code"><code>pip install freehand-ai</code></pre><p>Or the install script in the repo. Read the README before you run it on real work.</p></article>
+  <article class="issue"><h3>Read at the source</h3><ul>
+    <li><a href="http://www.incompleteideas.net/IncIdeas/BitterLesson.html" target="_blank" rel="noopener">Rich Sutton, The Bitter Lesson</a> (March 13, 2019)</li>
+    <li><a href="https://arxiv.org/abs/2612.02442" target="_blank" rel="noopener">arXiv 2612.02442, Freehand: The Bitter Lesson Comes to Agent Harnesses</a> (v1 2026-12-01; 11 of 11 settings, +5.1 points, about 45% lower cost, frontier models)</li>
+    <li><a href="https://github.com/microsoft/FreeHand" target="_blank" rel="noopener">github.com/microsoft/FreeHand</a>, the repo</li>
+    <li><a href="https://www.youtube.com/watch?v=Ghu6Od2nCuA&amp;t=4051s" target="_blank" rel="noopener">Lex Fridman Podcast #507 with Boris Cherny (Anthropic)</a> (the bitter lesson from 1:07:31; the clips: 1:07:46 to 1:09:41)</li>
+  </ul><p>Clips from Lex Fridman Podcast #507; diagrams redrawn after the show. Structure after @techceoclips's reel. Not affiliated with Anthropic, OpenAI, Google, Microsoft or the Lex Fridman Podcast.</p></article>
+</section>
+</div>

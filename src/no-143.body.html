@@ -1,0 +1,31 @@
+<div id="no143-page">
+<section class="hero">
+  <div class="kick eye">The BULB page · the starter prompt</div>
+  <h1 class="disp">Give Claude the goal, not the steps<span class="dot">.</span></h1>
+  <p class="sub">That is agentic coding: you say what you want working, and the agent looks at what's there, tries something, checks whether it worked, and goes again until it does. Boris Cherny, who created Claude Code, had Claude figure out how his smart bulbs work and got a whole app back. Below: the one-paragraph prompt to start your own, a second one for the form his wife uses, and the exact minutes of the podcast.</p>
+  <div class="actions"><a class="btn primary" data-goatcounter-click="no143-jump-prompt" href="#prompt">The starter prompt</a><a class="btn" data-goatcounter-click="no143-jump-sources" href="#sources">The podcast minutes</a></div>
+</section>
+<div class="fig"><h2 class="kick" id="prompt">Fig. 01 ·</h2><h2 class="disp">The one-paragraph starter prompt<span class="dot">.</span></h2><p class="sub">Open Claude Code in the folder you want to work in, replace the two brackets, and paste. We wrote this prompt from the idea in the video. It is not Boris's own prompt, and we have not measured how much it improves a result.</p></div>
+<section class="issues">
+  <article class="issue"><h3>Paste this</h3><pre class="code"><code>I want this working: [the finished result in one sentence, for example: the lights come on when I get home]. How you get there is up to you. Look at what is already here first, then try the smallest version that could work, run it, and check the result yourself. If it fails, find out why and go again. Keep going until [the thing I can see that proves it works], then show me how you tested it. Ask me before you spend money, delete anything, contact another person, or change a password or an account.</code></pre></article>
+  <article class="issue"><h3>1 · The first bracket is the goal</h3><p>Say what should be true at the end, not how to build it. Boris's was that plain: he "just had Claude figure out how these light bulbs work" (50:12).</p></article>
+  <article class="issue"><h3>2 · The second bracket is the check</h3><p>The loop needs a way to know it is done. Pick something you can see: the light comes on, the page loads, the test passes.</p></article>
+  <article class="issue"><h3>3 · The last sentence is the brake</h3><p>You are handing over the how, not the decisions that cost money or reach other people. Keep that line in, and only run this on devices and accounts that are yours.</p></article>
+</section>
+<div class="fig" id="form"><h2 class="kick">Fig. 02 ·</h2><h2 class="disp">The second prompt: a form that feeds the loop<span class="dot">.</span></h2><p class="sub">Boris asked Claude for a way his wife could request features. By his account, she puts a request into a form, Claude builds it, ships a new build on TestFlight, and 30 minutes later it's updated on her phone (50:58). Use this once the first version works.</p></div>
+<section class="issues">
+  <article class="issue"><h3>Paste this next</h3><pre class="code"><code>Build a simple form where [name] can ask for changes to this in plain words. For each request, build the change, test it the same way as before, and prepare a new version. Show me the first three before they go out. After that, ask me whether to keep approving each one.</code></pre><p>Also ours, also not measured. The approval step is our addition: his version, as he tells it, updates automatically.</p></article>
+</section>
+<div class="fig" id="sources"><h2 class="kick">Fig. 03 ·</h2><h2 class="disp">The exact minutes<span class="dot">.</span></h2><p class="sub">Lex Fridman Podcast #507 with Boris Cherny and Katelyn Lesse of Anthropic, uploaded 2026-12-20. Each link opens at the moment. The bulb story is his own account; he names neither the bulb brand nor the protocol.</p></div>
+<section class="issues">
+  <article class="issue"><h3>Watch at the source</h3><ul>
+    <li><a href="https://www.youtube.com/watch?v=Ghu6Od2nCuA&amp;t=3011s" target="_blank" rel="noopener">50:12, the smart bulbs</a>: the terrible app, his Wi-Fi, the protocol, the new app</li>
+    <li><a href="https://www.youtube.com/watch?v=Ghu6Od2nCuA&amp;t=3029s" target="_blank" rel="noopener">50:29, his wife's phone</a>: Claude sets up TestFlight with computer use and invites her</li>
+    <li><a href="https://www.youtube.com/watch?v=Ghu6Od2nCuA&amp;t=3058s" target="_blank" rel="noopener">50:58, the request form</a>: "30 minutes later it's updated on her phone"</li>
+    <li><a href="https://www.youtube.com/watch?v=Ghu6Od2nCuA&amp;t=3082s" target="_blank" rel="noopener">51:22, his forecast</a>: non-engineers will write most software</li>
+    <li><a href="https://www.youtube.com/watch?v=Ghu6Od2nCuA&amp;t=1467s" target="_blank" rel="noopener">24:27, no more planning</a>: "I just tell it broadly to do stuff"</li>
+    <li><a href="https://www.youtube.com/watch?v=Ghu6Od2nCuA&amp;t=4254s" target="_blank" rel="noopener">1:10:55, the code</a>: "I stopped reading the code maybe 6 months ago"</li>
+    <li><a href="https://developer.apple.com/testflight/" target="_blank" rel="noopener">TestFlight</a>, Apple's beta-testing service</li>
+  </ul><p>Clips from Lex Fridman Podcast #507; diagrams redrawn after the show. Structure after @sanji.chien's reel. Not affiliated with Anthropic, Apple or the Lex Fridman Podcast.</p></article>
+</section>
+</div>

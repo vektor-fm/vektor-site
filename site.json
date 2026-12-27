@@ -903,6 +903,36 @@
       "lastmod": "2026-12-26",
       "built": true,
       "unlock": "4c89d60f8c"
+    },
+    {
+      "number": "142",
+      "title_short": "The bitter lesson: delete your scaffolding",
+      "section": "Claude Code",
+      "date": "12-2026",
+      "keyword": "BITTER",
+      "lastmod": "2026-12-26",
+      "built": true,
+      "unlock": "c9f01693e4"
+    },
+    {
+      "number": "141",
+      "title_short": "Mechanistic interpretability: how a probe sees a hijack inside the model",
+      "section": "The frontier",
+      "date": "12-2026",
+      "keyword": "PROBE",
+      "lastmod": "2026-12-27",
+      "built": true,
+      "unlock": "86aaf80762"
+    },
+    {
+      "number": "143",
+      "title_short": "Agentic coding: give it the goal, not the steps",
+      "section": "Claude Code",
+      "date": "12-2026",
+      "keyword": "BULB",
+      "lastmod": "2026-12-27",
+      "built": true,
+      "unlock": "1c503f04f7"
     }
   ],
   "teardowns": [

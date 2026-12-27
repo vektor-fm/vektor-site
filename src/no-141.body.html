@@ -1,0 +1,32 @@
+<div id="no141-page">
+<section class="hero">
+  <div class="kick eye">The PROBE page · seeing a hijack inside the model</div>
+  <h1 class="disp">A web page can hijack your AI agent, and the neurons give it away<span class="dot">.</span></h1>
+  <p class="sub">Mechanistic interpretability means watching what happens inside a model while it works, instead of only reading what it types back. Boris Cherny, who created Claude Code, says Anthropic uses it to catch prompt injection: a small detector called a probe sits on the model's activations and fires when a planted line takes hold, even when the model doesn't know. Below: the probe on one page, both podcast timestamps, and Anthropic's own probes paper.</p>
+  <div class="actions"><a class="btn primary" data-goatcounter-click="no141-jump-probe" href="#probe">The probe explained</a><a class="btn" data-goatcounter-click="no141-jump-sources" href="#sources">Timestamps and paper</a></div>
+</section>
+<div class="fig"><h2 class="kick" id="probe">Fig. 01 ·</h2><h2 class="disp">The probe, step by step<span class="dot">.</span></h2><p class="sub">The attack first: you send an agent to research something, and the page it lands on carries a buried instruction, such as handing over your passwords. The agent reads your request and the page as one stream, so it can obey the page.</p></div>
+<section class="issues">
+  <article class="issue"><h3>1 · What a probe reads</h3><p>Every word the model reads sets off a pattern of numbers inside it, its activations. A probe is a small classifier trained on those numbers. It never looks at the reply, only at the state of the model while it reads and writes.</p></article>
+  <article class="issue"><h3>2 · Why the model's words can look clean</h3><p>The reply is only what comes out at the end. Boris on the hijacked model: "it doesn't know that it's being prompt injected but you can detect this in the neural activations" (1:32:36). Asking the model whether it was hijacked is asking the one that missed it.</p></article>
+  <article class="issue"><h3>3 · What happens when it fires</h3><p>"We can just shut everything off", he says: the model cannot keep responding "because we think you're being prompt injected". He adds that it is "very very rare" and "pretty much never happens in practice" (1:32:40). He gives no rate, so neither do we.</p></article>
+  <article class="issue"><h3>4 · Where it runs</h3><p>He also lists "prompt injection probes" in Claude Code's permission system, next to tiered configuration for admins and static analysis (2:04:56). The video shows no probe you can install yourself.</p></article>
+</section>
+<div class="fig" id="grown"><h2 class="kick">Fig. 02 ·</h2><h2 class="disp">Why look at neurons at all<span class="dot">.</span></h2><p class="sub">Nobody wrote the behaviour that obeys a stranger's web page, so there is no line of code to find and delete.</p></div>
+<section class="issues">
+  <article class="issue"><h3>Grown, not engineered</h3><p>"They're not really engineered, they're grown", Boris says of the models; a lot of Claude's behaviours are "emergent through training" (2:24:37).</p></article>
+  <article class="issue"><h3>Studied like an organism</h3><p>He calls the model "more similar to an organism" than to "a piece of math", so "the way that you study it is you're empirical. You observe it" (1:52:25).</p></article>
+  <article class="issue"><h3>What you can do on your side</h3><p>A probe is one layer. Keep permission prompts on for anything that sends, deletes or pays, and test your own agent with the <a href="./no-140.html">five harmless hidden lines on the REDTEAM page</a>.</p></article>
+</section>
+<div class="fig" id="sources"><h2 class="kick">Fig. 03 ·</h2><h2 class="disp">Both timestamps and the paper<span class="dot">.</span></h2><p class="sub">The paper shows that probes on activations work as a tool. It tests a different case, sleeper agents (models trained to misbehave on a trigger), not web-page injection. That Anthropic runs probes against prompt injection rests on Boris's word; we found no paper on it.</p></div>
+<section class="issues">
+  <article class="issue"><h3>Listen at the source</h3><ul>
+    <li><a href="https://www.youtube.com/watch?v=Ghu6Od2nCuA&amp;t=5532s" target="_blank" rel="noopener">1:32:12, Lex Fridman Podcast #507</a>: monitoring the model's neurons, the probes and the shut-off</li>
+    <li><a href="https://www.youtube.com/watch?v=Ghu6Od2nCuA&amp;t=7483s" target="_blank" rel="noopener">2:04:43, Lex Fridman Podcast #507</a>: the probes in Claude Code's permission system</li>
+  </ul><p>Both are Boris Cherny (Anthropic); the episode was uploaded 2026-12-20.</p></article>
+  <article class="issue"><h3>Read at the source</h3><ul>
+    <li><a href="https://www.anthropic.com/research/probes-catch-sleeper-agents" target="_blank" rel="noopener">Anthropic, Simple probes can catch sleeper agents</a> (2024-04-23; linear classifiers on the model's activations, AUROC scores above 99%)</li>
+    <li>Anthropic, On the Biology of a Large Language Model (2025), the paper quoted on the card in the video</li>
+  </ul><p>Clips from Lex Fridman Podcast #507; diagrams redrawn after the show. Structure after @ml.swe's reel. Not affiliated with Anthropic or the Lex Fridman Podcast.</p></article>
+</section>
+</div>
