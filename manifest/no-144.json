@@ -1,0 +1,21 @@
+{
+  "number": "144",
+  "title": "vektor /// no. 144 · The PRETRAIN page: both labs' loss charts, explained",
+  "description": "Pretraining on one page: next-word guessing and the loss in a worked example, OpenAI's and Anthropic's published loss charts with how to read each, the shared limit OpenAI proposed, why Anthropic argued against using one number, and the Lex Fridman Podcast #507 timestamps.",
+  "og_title": "The PRETRAIN page · vektor /// no. 144",
+  "og_description": "OpenAI and Anthropic both published their pretraining loss charts. The idea in four steps, both charts explained, and where the labs differ.",
+  "og_image": "https://vektor-fm.github.io/vektor-site/og/vektor-og.png",
+  "og_alt": "Vektor · the PRETRAIN page",
+  "og_url": "https://vektor-fm.github.io/vektor-site/no-144.html",
+  "canonical": "https://vektor-fm.github.io/vektor-site/no-144.html",
+  "tw_title": "The PRETRAIN page · vektor /// no. 144",
+  "tw_description": "OpenAI and Anthropic both published their pretraining loss charts. The idea in four steps, both charts explained, and where the labs differ.",
+  "tw_image": "https://vektor-fm.github.io/vektor-site/og/vektor-og.png",
+  "marker": "The PRETRAIN page · both labs' charts",
+  "sticky_text": "Follow <b>@vektor.fm</b> → one AI tool a day",
+  "backref_html": "A new keyword drops every week: <b>catch it first on the reel</b>, follow @vektor.fm. <a href=\"./index.html\">Back to the index</a>",
+  "footer_meta": "/// no. 144 / pretrain / 01-2027 · read at the source",
+  "copy_event": null,
+  "subscribe_track": false,
+  "slug": "no144"
+}

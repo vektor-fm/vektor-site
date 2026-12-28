@@ -1,0 +1,40 @@
+<div id="no144-page">
+<section class="hero">
+  <div class="kick eye">The PRETRAIN page · both labs' charts</div>
+  <h1 class="disp">One number says how wrong an AI still is<span class="dot">.</span></h1>
+  <p class="sub">It is called the pretraining loss. In November 2026 OpenAI published its own curve and proposed that AI labs agree on shared limits based on it and other measurements. Twelve days later Anthropic published its curve too, and argued that a limit may need a few metrics together. Below: the whole idea in four steps, both charts explained, and where the two labs differ.</p>
+  <div class="actions"><a class="btn primary" data-goatcounter-click="no144-jump-charts" href="#charts">Both labs' charts</a><a class="btn" data-goatcounter-click="no144-jump-idea" href="#idea">The idea in four steps</a></div>
+</section>
+<div class="fig"><h2 class="kick" id="idea">Fig. 01 ·</h2><h2 class="disp">Pretraining is one guessing game<span class="dot">.</span></h2><p class="sub">The percentages are ours, for illustration. They do not come from a real model.</p></div>
+<section class="issues">
+  <article class="issue"><h3>1 · Hide the next word</h3><p>Take a sentence the model has never seen: "the cat sat on the ___". It bets on every word it knows: mat 41%, floor 22%, roof 9%, and so on.</p></article>
+  <article class="issue"><h3>2 · Score the guess</h3><p>Show it the real word, "mat". The loss is how far off the bet was. At 41% on the right word the loss is 0.89. At 100% it would be 0. (It is minus the natural log of the bet.)</p></article>
+  <article class="issue"><h3>3 · Nudge and repeat</h3><p>Adjust the model a little toward the right word. Now "mat" gets 44% and the loss is 0.82. Do that across a huge amount of text and the average loss drifts down. That falling average is the line on the charts.</p></article>
+  <article class="issue"><h3>4 · Then comes the second half</h3><p>Pretraining leaves you a very good guesser. Post-training, which includes reinforcement learning, teaches it to solve problems, write code and be a helpful assistant. The loss barely sees that part.</p></article>
+</section>
+<div class="fig" id="charts"><h2 class="kick">Fig. 02 ·</h2><h2 class="disp">Both labs' charts, and how to read them<span class="dot">.</span></h2><p class="sub">Open each one at the source. Lower is better. Each lab measures on its own code, in its own units, so compare the shapes and never the heights.</p></div>
+<section class="issues">
+  <article class="issue"><h3>OpenAI's chart</h3><p><a href="https://openai.com/index/perplexity-and-intelligence/" target="_blank" rel="noopener">Perplexity and Intelligence</a>, Jakub Pachocki, November 22, 2026. The plot at the top: from GPT-3.5 at about 0.99, to GPT-4 at about 0.91, to an unreleased internal model at about 0.73. The steep part is 2026. (Perplexity is the same score in another form: its log is the loss.)</p></article>
+  <article class="issue"><h3>Anthropic's chart</h3><p><a href="https://www.anthropic.com/research/measuring-capabilities-pacing-frontier" target="_blank" rel="noopener">Measuring model capabilities for pacing the frontier</a>, Jared Kaplan, December 4, 2026. Figure 1 puts Anthropic's loss curve next to OpenAI's. Figure 3 is the one to look at twice: it plots capability against loss, and models with almost the same loss sit at different heights.</p></article>
+  <article class="issue"><h3>Same loss, three scores</h3><p>Claude 3.5, 3.6 and 3.7 Sonnet have near-identical pretraining losses. On Anthropic's internal capability index they score 130, 133 and 140. It shows up in OpenAI's models as well: GPT-4o and o1 share a loss of about 0.904 and score 127 and 142.5 on the same index.</p></article>
+</section>
+<div class="fig" id="limit"><h2 class="kick">Fig. 03 ·</h2><h2 class="disp">Where the two labs differ<span class="dot">.</span></h2><p class="sub">"Fighting over" is our wording. OpenAI proposed a limit; none has been agreed.</p></div>
+<section class="issues">
+  <article class="issue"><h3>OpenAI proposed a shared limit</h3><p>Pachocki proposes "common limits, based on perplexity and other measurements", that developers commit not to cross until our ability to understand and monitor AI behavior reaches a concrete milestone. He expects new capabilities at around 0.68 to 0.7 and writes: "I don't know what those capabilities will be".</p></article>
+  <article class="issue"><h3>Anthropic argued against using one number</h3><p>Kaplan calls loss "an excellent research tool", then lists three problems with it as the basis for a limit: it misses what comes after pretraining, it can be gamed, and capping it would push labs toward more reinforcement learning. His conclusion: "any limit may need a few metrics together, as well as independent evaluators".</p></article>
+  <article class="issue"><h3>What the video simplifies</h3><p>"The line only goes down" is the trend. Single models can sit level or higher: o3 has a higher loss than GPT-4.5 (about 0.902 against 0.876). "The same loss" is Anthropic's "near-identical". And "predict years ahead" is our reading, not a figure from either post.</p></article>
+</section>
+<div class="fig" id="sources"><h2 class="kick">Fig. 04 ·</h2><h2 class="disp">The podcast minutes and the sources<span class="dot">.</span></h2><p class="sub">The clips are from Lex Fridman Podcast #507. The guessing-game explanation is ours, not a quote from the show.</p></div>
+<section class="issues">
+  <article class="issue"><h3>The exact minutes</h3><ul>
+    <li><a href="https://www.youtube.com/watch?v=Ghu6Od2nCuA&amp;t=5324s" target="_blank" rel="noopener">1:28:44</a> Lex Fridman on the "plot of loss" both labs published</li>
+    <li><a href="https://www.youtube.com/watch?v=Ghu6Od2nCuA&amp;t=5366s" target="_blank" rel="noopener">1:29:27</a> Katelyn Lesse (Anthropic) on "pre-training loss curves that are important" before a release</li>
+    <li><a href="https://www.youtube.com/watch?v=Ghu6Od2nCuA&amp;t=5470s" target="_blank" rel="noopener">1:31:10</a> Boris Cherny (Anthropic): post-training is "like the second half of training"</li>
+    <li><a href="https://www.youtube.com/watch?v=Ghu6Od2nCuA&amp;t=6648s" target="_blank" rel="noopener">1:50:48</a> Boris Cherny on the scaling laws: "bigger network, more compute, more data"</li>
+    <li><a href="https://www.youtube.com/watch?v=Ghu6Od2nCuA&amp;t=6713s" target="_blank" rel="noopener">1:51:54</a> Boris Cherny: the work is "intensely empirical"</li>
+  </ul></article>
+  <article class="issue"><h3>Read more</h3><ul>
+    <li><a href="https://techcrunch.com/2026/12/21/openai-thinks-perplexity-could-help-put-a-speed-limit-on-ai-researchers-see-some-blind-spots/" target="_blank" rel="noopener">TechCrunch on the proposal and its blind spots</a> (December 21, 2026)</li>
+  </ul><p>Clips: Lex Fridman Podcast #507 with Boris Cherny (Anthropic), Katelyn Lesse (Anthropic) and Lex Fridman; diagrams redrawn after the show. Structure after @harpercarrollai's reel. Not affiliated with OpenAI, Anthropic or the Lex Fridman Podcast.</p></article>
+</section>
+</div>

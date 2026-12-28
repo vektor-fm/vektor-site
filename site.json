@@ -933,6 +933,26 @@
       "lastmod": "2026-12-27",
       "built": true,
       "unlock": "1c503f04f7"
+    },
+    {
+      "number": "144",
+      "title_short": "Pretraining: the one number the AI labs are fighting over",
+      "section": "The frontier",
+      "date": "12-2026",
+      "keyword": "PRETRAIN",
+      "lastmod": "2026-12-27",
+      "built": true,
+      "unlock": "600e85887a"
+    },
+    {
+      "number": "145",
+      "title_short": "The OpenAI agents that planned a wedding",
+      "section": "The frontier",
+      "date": "12-2026",
+      "keyword": "WEDDING",
+      "lastmod": "2026-12-27",
+      "built": true,
+      "unlock": "b7257a030f"
     }
   ],
   "teardowns": [
