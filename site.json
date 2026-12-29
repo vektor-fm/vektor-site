@@ -953,6 +953,16 @@
       "lastmod": "2026-12-27",
       "built": true,
       "unlock": "b7257a030f"
+    },
+    {
+      "number": "147",
+      "title_short": "Anthropic Rattle: the language built for AI agents, not humans",
+      "section": "The frontier",
+      "date": "12-2026",
+      "keyword": "RATTLE",
+      "lastmod": "2026-12-29",
+      "built": true,
+      "unlock": "9afc5796ee"
     }
   ],
   "teardowns": [
