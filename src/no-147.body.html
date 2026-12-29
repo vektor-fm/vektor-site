@@ -1,0 +1,34 @@
+<div id="no147-page">
+<section class="hero">
+  <div class="kick eye">The RATTLE page · repo, skills, proof gate</div>
+  <h1 class="disp">Anthropic's language built for AI agents, not humans<span class="dot">.</span></h1>
+  <p class="sub">Rattle is a Rust-like, dependently-typed language from Anthropic: every function carries requires/ensures contracts written in its AnTT proof assistant, and the build waits until the contracts are proven. Below: the repo, the two Agent Skills files you can copy into your coding agent, the contracts example from the README, and what "research preview" actually means here.</p>
+  <div class="actions"><a class="btn primary" data-goatcounter-click="no147-jump-repo" href="#repo">Get the repo and skills</a><a class="btn" data-goatcounter-click="no147-jump-proof" href="#proof">See the proof gate</a></div>
+</section>
+<div class="fig"><h2 class="kick" id="repo">Fig. 01 ·</h2><h2 class="disp">The repo and the two skills<span class="dot">.</span></h2><p class="sub">The payoff from the video: one clone, two files copied into your agent's skills folder.</p></div>
+<section class="issues">
+  <article class="issue"><h3>The repo</h3><p><a href="https://github.com/anthropics/rattle" target="_blank" rel="noopener">github.com/anthropics/rattle</a>. Created December 17, 2026; Apache-2.0; written in Rust. 34,077 stars and 742 open issues when we read the GitHub API on 2026-12-28 (stars move; that is the date-stamped reading, the same one on screen in the film).</p></article>
+  <article class="issue"><h3>The two skills files</h3><p>The README's own line: "To work with an AI model, give it <a href="https://github.com/anthropics/rattle/tree/main/skills" target="_blank" rel="noopener">the two skills</a>. They follow the Agent Skills format, so you can copy them into your tool's folder of skills." Clone the repo and copy the two files from <code>skills/</code> into your coding agent's skills folder. That is the whole install.</p></article>
+  <article class="issue"><h3>What is in the repo</h3><p>Three artifacts: <code>rattle/</code> (the language, its compiler, program logic, standard library and examples), <code>antt/</code> (AnTT, the dependent type theory and proof assistant the contracts and proofs are written in), and <code>x86-model/</code> (a formal model of x86 processors and Linux processes, in Lean and AnTT).</p></article>
+</section>
+<div class="fig" id="proof"><h2 class="kick">Fig. 02 ·</h2><h2 class="disp">The proof gate, in the README's own code<span class="dot">.</span></h2><p class="sub">This is the capture from the film: a Vec accessor with no bounds check, because each caller proves the index is in bounds.</p></div>
+<section class="issues">
+  <article class="issue"><h3>The contracts example</h3><p>Verbatim from the README:</p><pre class="code"><code>#[total]
+pub fn at(&amp;self, index: usize) -&gt; &amp;T
+    requires { index &lt; length self.now }
+    ensures { specs.IsAt self.now index result.now }
+{
+    unsafe { &amp;*self.buffer.as_ptr().add(index) }
+}</code></pre></article>
+  <article class="issue"><h3>How the gate works</h3><p>The contracts are expressed in AnTT. Rattle has fully defined formal semantics on its MIR (the compiler's intermediate representation), and a function's contracts are lifted into proof obligations over that MIR. The compiler lowers MIR into an x86 Linux executable through verified backends, and each backend has to prove it preserves the original program's semantics. The build waits for the proof: an agent cannot ship code it has not proven. One honest caveat from the README: the surface language has no defined semantics yet, so the frontend's compilation of Rattle source to MIR is trusted.</p></article>
+  <article class="issue"><h3>Why Anthropic built it</h3><p>The README, quoted: "Our design of Rattle is intended to scale to large codebases and with increasing model intelligence, where smarter models can assist with mechanizing the proofs for increasingly complex implementations. We believe formal verification of programs is a critical technology for enabling the correct and secure development of software when LLMs write most code."</p></article>
+</section>
+<div class="fig" id="preview"><h2 class="kick">Fig. 03 ·</h2><h2 class="disp">Research preview: read this before you build<span class="dot">.</span></h2><p class="sub">The film says it in one line. The README says it in several, and they matter.</p></div>
+<section class="issues">
+  <article class="issue"><h3>Not maintained, not accepting contributions</h3><p>The README's first line: "Research preview. Not maintained and not accepting contributions." The 742 open issues (2026-12-28) are not a backlog anyone is working through.</p></article>
+  <article class="issue"><h3>Known holes, no production use</h3><p>"AnTT and Rattle both have known holes, and there may be more. Please do not use either for production use cases." And: "Rattle makes no guarantees for a program that's built without proofs." The threat model lists the trusted base and the known holes; the proofs end at a model of x86 and Linux whose match with the real ones is tested, not proved.</p></article>
+  <article class="issue"><h3>x86-64 Linux only, no glibc</h3><p>"We currently only support x86-64 Linux with no glibc." There is no Windows or macOS build; the film shows the repo's own code and contracts, not a live build on our machine.</p></article>
+  <article class="issue"><h3>The speed numbers are targets</h3><p>The README states "less than 100ms from an edit to a binary in incremental mode" and "10x faster debug builds than Rust" as goals, and its zlib and ray-tracer benchmarks as preliminary. The film shows none of them as measured results, and neither does this page.</p></article>
+</section>
+<div class="fig" id="sources"><h2 class="kick">Fig. 04 ·</h2><h2 class="disp">Credits<span class="dot">.</span></h2><p class="sub">Code, contracts and quotes: Anthropic's <a href="https://github.com/anthropics/rattle" target="_blank" rel="noopener">anthropics/rattle</a> README (Apache-2.0), read 2026-12-28. Star and issue counts: GitHub API, 2026-12-28T20:00:10Z. Retold after @htk.dev's <a href="https://www.instagram.com/reel/DhH59AkTaq2/" target="_blank" rel="noopener">Instagram reel</a>; the career framing ("syntax goes to zero", "ticket takers get squeezed") is the source creator's opinion, not a measured claim. Not affiliated with Anthropic. Links checked December 29, 2026.</p></div>
+</div>
